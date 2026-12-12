@@ -79,3 +79,29 @@ npx serve dist         # or: cd site && python -m http.server
 - Overlap is not attendance zoning. Families should confirm an address with the district.
 - Resident counts are 2020 and all ages, not current enrollment, so fast-growing areas are undercounted.
 - City limits come from the Census Bureau, not each city's own GIS.
+
+## Sports District / KCPS analysis page (`/kcps/`)
+
+An interactive version of the KCPS impact model for the Downtown Sports District MODESA plan: headline figures, sliders with two waterfall charts, result tables, and every assumption with a link to its source. **Draft:** the page carries a `noindex` tag and isn't linked from the map until the group approves it.
+
+| File | What it is |
+|---|---|
+| `site/kcps/assumptions.json` | **The one place to change assumptions.** Each input has `value`, `why` (the reason for the starting value, shown on the page), `unit`, `kind` (Plan / Public data / Our estimate), `link` {text, url}, `citation`, and optional `alternatives` [{label, value, url}] that show as one-click "Try:" buttons under the input. |
+| `site/kcps/model.js` | The calculation, a line-for-line port of the Excel model's reference calculation. |
+| `site/kcps/app.js`, `index.html` | The page. |
+| `site/kcps/KCPS_Impact_Model.xlsx` | The Excel model, offered as a download. |
+| `site/kcps/map.js`, `site/kcps/map/*.geojson` | The "Where it is" map. Layers exported from the analysis QGIS project (`MODESA_Downtown_Sports_District.qgz`): Sub-Area A/B outlines and project areas A1-A14 (traced from plan Ex. 2.2-A, approx. ±25 m), the 302 Sub-Area A parcels with assessed values (owner names removed), and KCPS plus neighboring districts from `site/data/districts.geojson`. |
+| `tests/kcps/` | The workbook's inputs and its own results, used by `npm test`. |
+
+**Trying a different assumption without editing anything:** type a new value in the Assumptions list (or pick a "Try:" option), then *Copy a link to these assumptions*. The link carries only the changed values, e.g. `/kcps/?sgr_published=0.05`.
+
+**Adding an alternative source** (say, another district's student generation rate): add an entry to that input's `alternatives` in `assumptions.json`:
+
+```json
+"alternatives": [
+  {"label": "Montgomery County, MD high-rise rate", "value": 0.076, "url": "https://montgomeryplanning.org/..."},
+  {"label": "Your new source", "value": 0.05, "url": "https://..."}
+]
+```
+
+**Changing a starting value:** edit `value` (and `link`/`citation`) in `assumptions.json`, then rebuild the Excel model with the same value and copy its `model/inputs.json` and `outputs/summary.json` to `tests/kcps/fixture_inputs.json` and `tests/kcps/expected_summary.json`. `npm test` fails until the page and the workbook agree, so the published page and the downloadable Excel file never disagree.

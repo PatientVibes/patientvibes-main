@@ -1,0 +1,344 @@
+{
+ "inputs": [
+  {
+   "id": "kcps_levy",
+   "label": "KCPS levy (2025, TCA 001)",
+   "value": 5.4699,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "capturable_levy",
+   "label": "Levies captured as PILOTs (total minus blind pension)",
+   "value": 8.3582,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf ; plan p.11 (PILOT definition excludes blind pension and commercial surcharge)",
+   "accessed": "2026-12-11",
+   "method": "8.3882 total minus 0.0300 blind pension"
+  },
+  {
+   "id": "plan_base_av",
+   "label": "Plan's stated base assessed value, Sub-Area A",
+   "value": 112640504.0,
+   "unit": "$",
+   "type": "Plan",
+   "source": "MODESA Plan p.17",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "county_base_av",
+   "label": "Base assessed value from the plan's own Blight Study, 302 traced Sub-Area A parcels (2026)",
+   "value": 28313324.0,
+   "unit": "$",
+   "type": "Plan",
+   "source": "MODESA Plan Ex.11-A Blight Study, Property Valuation & Taxes, pp.159-175 (2026 assessed values), summed for the 302 parcels inside traced Sub-Area A; see ref-base-value-check.md",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "plan_full_av",
+   "label": "Plan's projected assessed value after improvements",
+   "value": 645080504.0,
+   "unit": "$",
+   "type": "Plan",
+   "source": "MODESA Plan p.17",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "program_cost",
+   "label": "Development program cost (construction, all uses)",
+   "value": 1620400000.0,
+   "unit": "$",
+   "type": "Plan",
+   "source": "MODESA Plan Ex.19-A pp.215-217 (construction cost by use; '$1.6B' p.213)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "res_value_share",
+   "label": "Residential share of the $1.6B development program (by construction cost)",
+   "value": 0.22,
+   "unit": "share",
+   "type": "Plan",
+   "source": "MODESA Plan Ex.19-A p.215 and p.217 (construction direct output by use), total from pp.215-217",
+   "accessed": "2026-12-11",
+   "method": "Multifamily apartments direct construction output: Phase I $122,157,750 (p.215) + Phase III $233,779,750 (p.217) = $355,937,500. Total direct output, all phases: $320,097,750 + $228,750,000 + $1,071,531,417 = $1,620,379,167. Share = 0.2197. Construction cost, not assessed value; no square footage by use is given (only 2,564,900 SF total, p.212)."
+  },
+  {
+   "id": "res_assess_ratio",
+   "label": "Missouri residential assessment ratio",
+   "value": 0.19,
+   "unit": "ratio",
+   "type": "Public data",
+   "source": "https://revisor.mo.gov/main/OneSection.aspx?section=137.115",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "comm_assess_ratio",
+   "label": "Missouri commercial assessment ratio",
+   "value": 0.32,
+   "unit": "ratio",
+   "type": "Public data",
+   "source": "https://revisor.mo.gov/main/OneSection.aspx?section=137.115",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "exempt_share",
+   "label": "Share of program value expected to remain tax-exempt (Port KC / stadium / public)",
+   "value": 0.23,
+   "unit": "share",
+   "type": "Our estimate",
+   "source": "MODESA Plan p.5, p.18 and Ex.19-A pp.215-217; https://www.kcur.org/housing-development-section/2024-08-09/to-build-current-stadium-parking-a-major-kansas-city-council-donor-wants-millions-in-tax-money",
+   "accessed": "2026-12-11",
+   "method": "Exempt uses by Ex.19-A construction cost: stadium expansion $293.0M (pp.215, 217) + plaza/common area $12.5M (p.215) + parking garages $62.275M (pp.215-217) = $367.8M / $1,620.4M = 0.227. Parking is included because plan p.5 names Port KC ownership of 'the proposed parking facilities' and the Beacon/KCUR (Aug 2024) reports Port KC 'would likely give the parking garage a property tax break, as it does with most developments at the riverfront.' Range: 0.19 (stadium + plaza only) to 0.27 (adding the concert hall, $66.7M). Port KC abatements on private residential/commercial buildings (Flatland 2023: requested 95%/90% residential, 70%/30% commercial for 15 years) would push it much higher. That is a separate sensitivity."
+  },
+  {
+   "id": "deal_term_years",
+   "label": "Years of PILOT (property-tax) capture per development project",
+   "value": 25.0,
+   "unit": "years",
+   "type": "Public data",
+   "source": "https://revisor.mo.gov/main/OneSection.aspx?section=99.957 (RSMo 99.957.3: PILOTs 'in each of the twenty-five calendar years following the adoption' of the project ordinance; EATs 25, up to 30 at the City's option, 99.957.4); EDCKC MODESA 2.0 General Overview slide 9 ('25 years only'); plan p.11 (PILOT definition)",
+   "accessed": "2026-12-12",
+   "method": "Statute sets 25 calendar years for PILOTs with no extension; the plan's 30-year period (pp.20-22) governs EATs, completion and debt retirement, not property-tax capture. Each project's 25 years start at its own approving ordinance."
+  },
+  {
+   "id": "ramp_years",
+   "label": "Years to full build-out (phase-in)",
+   "value": 10.0,
+   "unit": "years",
+   "type": "Our estimate",
+   "source": "MODESA Plan Ex.6-A p.52 (projected revenues step up through Year 10, then grow at the 3% escalation); Ex.19-A p.213 ('Phase III is not expected to be operational by 2031')",
+   "accessed": "2026-12-11",
+   "method": "Straight-line rise to full value over 10 years, matching when the plan's own revenue projections stop stepping up"
+  },
+  {
+   "id": "discount_rate",
+   "label": "Discount rate for present values (the plan's own)",
+   "value": 0.075,
+   "unit": "share",
+   "type": "Plan",
+   "source": "MODESA Plan Ex.6-A p.52 ('NPV (at 7.50% Disc Rate)')",
+   "accessed": "2026-12-12",
+   "method": ""
+  },
+  {
+   "id": "dev_households",
+   "label": "New households in developer's economic study",
+   "value": 1250.0,
+   "unit": "households",
+   "type": "Plan",
+   "source": "MODESA Plan Ex.19-A p.213",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "dev_household_size",
+   "label": "Persons per household assumed in developer's study",
+   "value": 4.0,
+   "unit": "persons",
+   "type": "Plan",
+   "source": "MODESA Plan Ex.19-A p.213",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "child_share_4p",
+   "label": "Share of members of 4-person households who are age 5-17",
+   "value": 0.3,
+   "unit": "share",
+   "type": "Public data",
+   "source": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/",
+   "accessed": "2026-12-11",
+   "method": "ACS 2020-2024 5-year PUMS (Missouri person and housing files), households with NP=4, person-weighted (PWGTP): persons age 5-17 / all persons. Jackson County PUMAs 01101-01105 = 0.297; Missouri statewide = 0.289. Rounded to 0.30. Script: research/pums_calc.py."
+  },
+  {
+   "id": "public_share",
+   "label": "Share of school-age children (5-17) living in the KCPS boundary enrolled in public school (incl. charter)",
+   "value": 0.85,
+   "unit": "share",
+   "type": "Public data",
+   "source": "https://censusreporter.org/data/table/?table=B14003&geo_ids=97000US2916400",
+   "accessed": "2026-12-11",
+   "method": "ACS 2020-2024 5-year, table B14003, Kansas City 33 School District (geo 97000US2916400): enrolled in public school age 5-17 = 25,139 (+/-1,280); private = 4,490 (+/-528). 25,139/(25,139+4,490) = 0.848. ACS counts charter as public. Excluding the 1,824 not enrolled gives 0.80 of all 5-17 year-olds. ACS 2024 1-year gives 0.850."
+  },
+  {
+   "id": "plan_units",
+   "label": "Residential units stated in plan",
+   "value": 500.0,
+   "unit": "units",
+   "type": "Plan",
+   "source": "MODESA Plan p.4 ('over 500 residential units')",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "sgr_published",
+   "label": "Public school students (K-12) per multifamily high-rise unit, published planning-agency rate",
+   "value": 0.076,
+   "unit": "students per unit",
+   "type": "Public data",
+   "source": "https://montgomeryplanning.org/wp-content/uploads/2025/09/SGR_FY26-27_Official_Table.pdf",
+   "accessed": "2026-12-11",
+   "method": "Montgomery County (MD) Planning, official FY2026-2027 student generation rates, Infill impact areas, Multifamily High-rise (5+ stories, built 1990+), K-12 = 0.076 (ES 0.039, MS 0.016, HS 0.020). Counts actual MCPS enrollees per unit; covers all tenures and bedroom sizes. Not Midwest; no KC or Midwest published rate was found. KC cross-check from ACS 2020-2024 PUMS (our tabulation): 0.03-0.04 for new market-rate rentals with a 70% studio/1BR, 30% 2BR mix, so 0.076 is conservative (high) for KC."
+  },
+  {
+   "id": "sgr_low",
+   "label": "Public school students per unit, low case (new large downtown rental buildings)",
+   "value": 0.01,
+   "unit": "students per unit",
+   "type": "Our estimate",
+   "source": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/ ; https://censusreporter.org/data/table/?table=B14003,B25003&geo_ids=86000US64105",
+   "accessed": "2026-12-11",
+   "method": "ACS 2020-2024 5-year PUMS, Jackson County MO PUMAs 01101-01105: renter-occupied units in buildings of 20+ units built 2000 or later; persons attending public school K-12 (SCH=2, SCHG 02-14) per unit, weighted = 0.010 (370 sample units, so small-sample). Corroborated by ACS 2020-2024 5-yr ZCTA 64105 (River Market/CBD, adjacent to Sub-Area A): 32 (+/-52) public-school children age 5-17 / 4,632 occupied units = 0.007. Rounded to 0.01."
+  },
+  {
+   "id": "charter_share",
+   "label": "Share of public school students in the KCPS boundary attending charter schools",
+   "value": 0.47,
+   "unit": "share",
+   "type": "Public data",
+   "source": "https://docs.google.com/document/d/1yNbRsvYBeC24CtOLnFeIU29-S_iDo8HT/export?format=pdf",
+   "accessed": "2026-12-11",
+   "method": "Missouri Charter Public School Association, 'Missouri Charter School Enrollment Report 2014-2026' (Feb 2026), Kansas City Key Statistics, 2025-26: charter PK-12 13,375; district PK-12 15,099; total 28,474; 'Percentage of Students in Charters 47.0%'. Measures enrollment (PK-12), not residence; KC charters must be located in the KCPS boundary. Consistent with Beacon (May 2026): charters 'more than 13,000' vs about 15,000 at KCPS."
+  },
+  {
+   "id": "cost_per_student",
+   "label": "KCPS spending per student not paid by federal funds (FY2023-24)",
+   "value": 13130.0,
+   "unit": "USD per student per year",
+   "type": "Our estimate",
+   "source": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/ (Census FY2024 school finance: PPCSTOT $19,265; federal revenue $90.149M / 14,694 students = $6,135)",
+   "accessed": "2026-12-12",
+   "method": "Census current spending per student $19,265 minus federal revenue per student $6,135 (incl. ESSER). A new market-rate student brings no federal aid and does not draw federally funded (poverty, disability, ESSER) spending. Average, not marginal: the added cost of a few students spread across schools is lower."
+  },
+  {
+   "id": "state_aid_per_student",
+   "label": "State foundation formula aid per added KCPS student",
+   "value": 0.0,
+   "unit": "USD per student per year",
+   "type": "Public data",
+   "source": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5738/Kcps/0847d004-9c55-479e-8aa8-95d439181635/FY26-Comprehensive-Budget.pdf (KCPS FY26 budget pp.12-13: district 'will continue to receive no state foundation formula or classroom trust fund dollars')",
+   "accessed": "2026-12-12",
+   "method": "KCPS's formula aid is redirected to charter schools' local share (RSMo 160.415); FY24 basic formula aid was $232K total."
+  },
+  {
+   "id": "other_rev_per_student",
+   "label": "Prop C school sales tax per added student",
+   "value": 1513.66,
+   "unit": "USD per student per year",
+   "type": "Public data",
+   "source": "https://dese.mo.gov/sites/g/files/zuston521/files/media/pdf/2025/08/sf-PropositionCPerWADAActualPayments.pdf (FY2024-25 actual, per WADA)",
+   "accessed": "2026-12-12",
+   "method": "Prop C is distributed per weighted average daily attendance; federal aid excluded because cost_per_student already nets it out."
+  },
+  {
+   "id": "charter_passthrough_per_student",
+   "label": "Local revenue KCPS pays directly per resident charter student",
+   "value": 0.0,
+   "unit": "USD per student per year",
+   "type": "Public data",
+   "source": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5738/Kcps/0847d004-9c55-479e-8aa8-95d439181635/FY26-Comprehensive-Budget.pdf (pp.12-13); https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/ (KCPS payments to charters: $0); https://revisor.mo.gov/main/OneSection.aspx?section=160.415",
+   "accessed": "2026-12-12",
+   "method": "DESE withholds KCPS's formula aid for charters and the state covers the rest (HB 1552, 2022), so KCPS makes no direct payment per resident charter student."
+  },
+  {
+   "id": "levy_city",
+   "label": "City of Kansas City levy",
+   "value": 1.5073,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "levy_hnd",
+   "label": "Handicapped workshop levy",
+   "value": 0.0728,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "levy_jrcolg",
+   "label": "Metropolitan Community College levy",
+   "value": 0.1767,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "levy_library",
+   "label": "KC Public Library levy",
+   "value": 0.479,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "levy_mental",
+   "label": "Mental health levy",
+   "value": 0.0969,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "levy_county",
+   "label": "Jackson County levy",
+   "value": 0.5556,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "levy_blind",
+   "label": "Blind pension levy (not captured)",
+   "value": 0.03,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "levy_total",
+   "label": "Total levy, TCA 001 (excl. commercial surcharge)",
+   "value": 8.3882,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  },
+  {
+   "id": "levy_surcharge",
+   "label": "Commercial surcharge / replacement tax (not captured)",
+   "value": 1.437,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
+   "accessed": "2026-12-11",
+   "method": ""
+  }
+ ]
+}

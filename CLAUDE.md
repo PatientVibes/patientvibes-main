@@ -8,6 +8,8 @@ Static site at **schools.patientvibes.io** and **patientvibes.io**. Read README.
 site/index.html            the whole app: Leaflet 1.9.4 + Turf 6.5.0 from unpkg, inline CSS/JS, no build step
 site/data/                 committed data snapshot (generated; don't hand-edit)
 site/_headers              Cloudflare cache rules (/data/* = 1 h)
+site/kcps/                 Sports District / KCPS analysis page (/kcps/): assumptions.json, model.js, app.js, Excel model
+tests/kcps.test.mjs        web model vs Excel workbook results (npm test)
 tools/refresh_data.py      downloads DESE + Census, writes site/data/ (Python, shapely>=2)
 scripts/build.mjs          site/ -> dist/, stamps data URLs with ?v=<commit>
 .github/workflows/refresh-data.yml   quarterly + manual data refresh, commits only on change
@@ -28,6 +30,8 @@ The `op` CLI runs as a service account, so pass `--vault`:
 - `op item get 3uqk7spvqx4wyfkktbvyn7ere4 --vault jkpi6kbttqrirancazuclw2tna --fields "Account ID" --reveal`: Cloudflare account ID
 
 ## Rules / gotchas
+
+- **/kcps/ is a draft** (`noindex` meta in `site/kcps/index.html`). Remove that line only after the group approves publishing. Changing a starting value in `site/kcps/assumptions.json` makes `npm test` fail until `tests/kcps/` is refreshed from the workbook (see README).
 
 - **Never point the page at `gis.mo.gov` live.** It has no CORS headers. Always ship a snapshot via `tools/refresh_data.py`.
 - **Changing a `site/data/*` format?** Update `site/index.html` in the same commit. `build.mjs` versions the URLs, so cached old data can't meet a new page. The build fails if it finds no `'data/…'` URLs, so keep them as quoted string literals.
