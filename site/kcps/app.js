@@ -10,7 +10,7 @@ const SLIDERS = [
   { id: 'net_new_share', label: 'Share of those students new to the district', min: 0, max: 1, step: 0.01,
     what: 'A child who moves into the new apartments from elsewhere in the KCPS boundary adds no district-wide enrollment. Only students new to the district add cost.' },
   { id: 'charter_share', label: 'Share of those students in charter schools', min: 0, max: 1, step: 0.01,
-    what: 'Students who attend charter schools are funded through the state, not by KCPS directly, so only the rest add to KCPS\'s cost.' },
+    what: 'Charter funding is administered through the state. The model assumes no additional direct payment by KCPS to charter schools, so only students attending KCPS add to its cost.' },
   { id: 'cost_per_student', label: 'KCPS cost per student', min: 5000, max: 25000, step: 5,
     what: 'What KCPS spends per student from its own and state money, each year.' },
   { id: 'state_aid_per_student', label: 'State aid per added student', min: 0, max: 15000, step: 50,
