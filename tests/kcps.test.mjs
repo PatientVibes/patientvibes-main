@@ -2,7 +2,7 @@
 // workbook's own output (read back from Excel) for fixture_inputs.json.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { compute, problems, waterfalls } from '../site/kcps/model.js';
 
 const load = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -80,4 +80,11 @@ test('the expanded Power & Light area leaves out the Power & Light North plat, a
   const platCentre = [-94.58474, 39.09819];
   assert.ok(!polys.some((p) => inPoly(platCentre, p)), 'plat centre should be outside the expanded area');
   assert.ok(polys.some((p) => inPoly([-94.5795, 39.0995], p)), 'a point east of the plat (Grand/12th side) should still be inside');
+});
+
+test('every local file the KCPS page links to exists', () => {
+  const html = readFileSync(new URL('../site/kcps/index.html', import.meta.url), 'utf8');
+  const local = [...html.matchAll(/href="([^"#:]+\.(?:pdf|xlsx|geojson|json))"/g)].map((m) => m[1]);
+  assert.ok(local.includes('Sports_District_KCPS_Brief.pdf') && local.includes('Sports_District_KCPS_Handout.pdf'));
+  for (const f of local) assert.ok(existsSync(new URL(`../site/kcps/${f}`, import.meta.url)), `missing ${f}`);
 });
