@@ -3,15 +3,48 @@ import { compute, problems, waterfalls } from './model.js';
 const $ = (s) => document.querySelector(s);
 const PCT_UNITS = new Set(['share', 'ratio']);
 const SLIDERS = [
-  { id: 'plan_units', label: 'Apartments built', min: 0, max: 2000, step: 10 },
-  { id: 'sgr_published', label: 'Public school students per apartment', min: 0, max: 0.5, step: 0.001 },
-  { id: 'charter_share', label: 'Share of those students in charter schools', min: 0, max: 1, step: 0.01 },
-  { id: 'cost_per_student', label: 'KCPS cost per student', min: 5000, max: 25000, step: 5 },
-  { id: 'state_aid_per_student', label: 'State aid per added student', min: 0, max: 15000, step: 50 },
-  { id: 'plan_base_av', label: 'Starting (base) assessed value', min: 0, max: 120e6, step: 1e4 },
-  { id: 'plan_full_av', label: 'Assessed value at full build-out', min: 200e6, max: 1000e6, step: 5e4 },
-  { id: 'abated', label: 'Extra share of new value tax-exempt or abated', min: 0, max: 1, step: 0.01, local: true },
+  { id: 'plan_units', label: 'Apartments built', min: 0, max: 2000, step: 10,
+    what: 'How many apartments the project builds. The student chart multiplies this by the students-per-apartment rate below.' },
+  { id: 'sgr_published', label: 'Public school students per apartment', min: 0, max: 0.5, step: 0.001,
+    what: 'On average, how many public school students (K-12, district and charter) live in each new apartment.' },
+  { id: 'charter_share', label: 'Share of those students in charter schools', min: 0, max: 1, step: 0.01,
+    what: 'Students who attend charter schools are funded through the state, not by KCPS directly, so only the rest add to KCPS\'s cost.' },
+  { id: 'cost_per_student', label: 'KCPS cost per student', min: 5000, max: 25000, step: 5,
+    what: 'What KCPS spends per student from its own and state money, each year.' },
+  { id: 'state_aid_per_student', label: 'State aid per added student', min: 0, max: 15000, step: 50,
+    what: 'State formula money that would follow each added KCPS student. Slide it up to test a case where the state does pay for added students.' },
+  { id: 'plan_base_av', label: 'Starting (base) assessed value', min: 0, max: 120e6, step: 1e4,
+    what: 'The assessed value frozen at the start of the deal. Taxes on this amount keep going to KCPS; taxes on everything above it go to the project fund.' },
+  { id: 'plan_full_av', label: 'Assessed value at full build-out', min: 200e6, max: 1000e6, step: 5e4,
+    what: 'The taxable (assessed) value of Sub-Area A once everything is built. Assessed value is 19% of market value for apartments and 32% for commercial property.' },
+  { id: 'abated', label: 'Extra share of new value tax-exempt or abated', min: 0, max: 1, step: 0.01, local: true,
+    what: 'Part of the new value that pays no tax at all, because Port KC owns it or it has a tax abatement. That value sends nothing to the project fund and nothing to KCPS.',
+    why: 'Starts at 0%, the ceiling case where every new building is fully taxable. Downtown precedent: One Light ($78.0 million) and Two Light ($54.3 million) had $0 taxable value every year from 2020 to 2024 under Chapter 353 abatements and TIF (Jackson County parcel records). This slider changes the chart only; the tables and headline figures stay at the fully taxable ceiling.',
+    link: { text: 'Jackson County parcel records', url: 'https://jcgis.jacksongov.org/arcgis/rest/services/ParcelViewer/ParcelsAscendRelate/FeatureServer/2' } },
 ];
+
+// Explanations for the headline figures, charts and table columns (filled into [data-tip] spots).
+const TIPS = {
+  'hl-prop': 'New assessed value captured × KCPS\'s tax rate ($5.4699 per $100). The low end is built up from the developer\'s $1.6 billion construction program; the high end uses the plan\'s own base and full value (p.17). It is a ceiling: it assumes every new building pays full tax.',
+  'hl-life': 'Each year\'s amount added up over the deal. Value rises in a straight line to full build-out, then holds. In 2025 dollars at 2025 tax rates, with no growth, so it is conservative if values rise.',
+  'hl-npv': 'The same yearly amounts discounted at 7.5%, the rate the plan itself uses (Ex. 6-A, p.52): what the whole stream is worth in today\'s money.',
+  'hl-stu': 'Students × net cost to KCPS per student, for the case where the deal is what gets the project built. Low end: our Census rate for new Kansas City-area rentals × 500 units. High end: Montgomery County, Maryland\'s rate × 1,250 households.',
+  'hl-4p': 'The developer\'s consultant valued the 1,250 households\' spending at four-person household incomes (Ex. 19-A, p.213). If the households really were that size: 1,250 × 4 people × 30% school-age × 85% in public school.',
+  'wf-prop': 'Starts with KCPS\'s tax on the full build-out value. Red bars are what KCPS doesn\'t get: the tax on new value sent to the project fund, and tax lost to exempt or abated property (bottom slider). The last bar is what KCPS keeps: its tax on the frozen base.',
+  'wf-stu': 'Uses the plan\'s apartments × the student rate. Starts with what KCPS would spend on the students who attend KCPS, then subtracts state aid and Prop C sales tax that follow them, and adds any direct payments to charters. The last bar is KCPS\'s net yearly cost.',
+  'col-captured': 'Assessed value at full build-out minus the base. This is the value whose taxes go to the project fund instead of to KCPS and the other districts.',
+  'col-kcps': 'Captured value × KCPS\'s rate ($5.4699 per $100), per year at full build-out.',
+  'col-all': 'Captured value × every rate the plan captures ($8.3582 per $100: all districts except the blind pension levy).',
+  'col-life': 'The yearly KCPS amount added up over the deal, with a straight-line phase-in.',
+  'col-npv': 'The same stream discounted at the plan\'s 7.5% rate.',
+  'col-students': 'Public school students living in the new housing: district and charter.',
+  'col-kcpsstu': 'Students attending KCPS: all students × (1 − charter share).',
+  'col-charter': 'Students attending charter schools. Their funding comes through the state, not from KCPS directly.',
+  'col-net': 'KCPS students × (cost per student − state aid − Prop C), plus any direct payments to charters.',
+};
+
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const tip = (html) => `<span class="tip"><button type="button" class="tipbtn" aria-label="Explain" aria-expanded="false">i</button><span class="bubble" role="tooltip">${html}</span></span>`;
 
 let recs = [], defaults = {}, state = {}, abated = 0;
 
@@ -58,9 +91,15 @@ function shareLink() {
 
 // ---------- building the page ----------
 function buildSliders() {
-  $('#sliders').innerHTML = SLIDERS.map((s) => `
-    <label class="slider"><span>${s.label} <b id="sv-${s.id}"></b></span>
-      <input type="range" id="sl-${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></label>`).join('');
+  $('#sliders').innerHTML = SLIDERS.map((s) => {
+    const r = recs.find((x) => x.id === s.id) ?? s;
+    const src = r.link ? `<br><a href="${r.link.url}" target="_blank" rel="noopener">Source: ${esc(r.link.text)}</a>`
+      : r.citation ? `<br>Source: ${esc(r.citation)}` : '';
+    const start = s.local ? '0%' : show(s.id, defaults[s.id]);
+    const body = `<b>What it is.</b> ${esc(s.what)}<br><b>Why it starts at ${start}.</b> ${esc(r.why ?? s.why)}${src}`;
+    return `<div class="slider"><span><span><label for="sl-${s.id}">${s.label}</label> ${tip(body)}</span> <b id="sv-${s.id}"></b></span>
+      <input type="range" id="sl-${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></div>`;
+  }).join('');
   for (const s of SLIDERS) $(`#sl-${s.id}`).addEventListener('input', (e) => setInput(s.id, Number(e.target.value), 'slider'));
 }
 
@@ -76,6 +115,7 @@ function buildAssumptions() {
           <span class="unit">${isPct(r) ? '%' : r.unit}</span>
           <button class="reset" data-id="${r.id}" title="Back to the sourced value">Reset</button>
         </div>
+        ${r.why ? `<div class="why"><b>Why this value:</b> ${esc(r.why)}</div>` : ''}
         <div class="asrc">
           ${r.link ? `<a href="${r.link.url}" target="_blank" rel="noopener">${r.link.text}</a>` : ''}
           ${r.citation ? `<span>${linkify(r.citation)}</span>` : ''}
@@ -183,6 +223,13 @@ defaults = Object.fromEntries(recs.map((r) => [r.id, Number(r.value)]));
 state = { ...defaults };
 $('#updated').textContent = data.updated;
 fromQuery();
+for (const el of document.querySelectorAll('[data-tip]')) el.insertAdjacentHTML('beforeend', ' ' + tip(esc(TIPS[el.dataset.tip])));
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.tipbtn');
+  for (const t of document.querySelectorAll('.tip.open')) if (!b || t !== b.parentElement) { t.classList.remove('open'); t.firstElementChild.setAttribute('aria-expanded', 'false'); }
+  if (b) { e.preventDefault(); const open = b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.tip.open').forEach((t) => t.classList.remove('open')); });
 buildSliders();
 buildAssumptions();
 render();
