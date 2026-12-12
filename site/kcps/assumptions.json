@@ -389,17 +389,17 @@
   {
    "id": "charter_passthrough_per_student",
    "group": "KCPS cost per student",
-   "label": "Local revenue KCPS pays directly per resident charter student",
+   "label": "Additional direct payment by KCPS per resident charter student (modeling assumption)",
    "value": 0.0,
    "unit": "USD per student per year",
-   "kind": "Public data",
+   "kind": "Our estimate",
    "link": {
     "text": "KCPS FY2026 budget",
     "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5738/Kcps/0847d004-9c55-479e-8aa8-95d439181635/FY26-Comprehensive-Budget.pdf"
    },
    "citation": "pp.12-13); https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/ (KCPS payments to charters: $0); https://revisor.mo.gov/main/OneSection.aspx?section=160.415",
-   "method": "DESE withholds KCPS's formula aid for charters and the state covers the rest (HB 1552, 2022), so KCPS makes no direct payment per resident charter student.",
-   "why": "KCPS makes no direct payment for students who attend charters; their funding comes through the state (RSMo 160.415; KCPS FY2026 budget; Census shows $0 KCPS payments to charters)."
+   "method": "Modeling assumption: the model assumes no additional direct payment by KCPS to charter schools. Charter funding is administered through the state (RSMo 160.415), and Census school finance data show $0 in KCPS payments to charters. The model does not independently estimate changes in state funding distributions.",
+   "why": "Modeling assumption: the model assumes no additional direct payment by KCPS to charter schools. Charter funding is administered through the state (RSMo 160.415), and Census school finance data show $0 in KCPS payments to charters. The model does not independently estimate changes in state funding distributions."
   },
   {
    "id": "levy_city",
