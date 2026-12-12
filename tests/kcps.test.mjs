@@ -64,3 +64,20 @@ test('other MODESA 2.0 areas come from the ordinances and match their stated siz
   const east = fs[0].properties;
   assert.ok(Math.abs(east.acres_gis - east.acres_stated) / east.acres_stated < 0.05, `Downtown East ${east.acres_gis} vs ${east.acres_stated} acres`);
 });
+
+test('the expanded Power & Light area leaves out the Power & Light North plat, as Ordinance 261053 says', () => {
+  const inRing = ([x, y], ring) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  };
+  const inPoly = (pt, rings) => inRing(pt, rings[0]) && !rings.slice(1).some((r) => inRing(pt, r));
+  const g = load('../site/kcps/map/other_areas.geojson').features.find((f) => f.properties.ordinance === '261053').geometry;
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  const platCentre = [-94.58474, 39.09819];
+  assert.ok(!polys.some((p) => inPoly(platCentre, p)), 'plat centre should be outside the expanded area');
+  assert.ok(polys.some((p) => inPoly([-94.5795, 39.0995], p)), 'a point east of the plat (Grand/12th side) should still be inside');
+});

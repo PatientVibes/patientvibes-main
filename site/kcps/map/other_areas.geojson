@@ -104,17 +104,13 @@
 "ordinance": "261053",
 "action": "Designate the area, approve the plan and all its projects",
 "acres_stated": null,
-"source": "Ordinance 261053, Section 1 legal description (excludes the existing core and the Power & Light North plat)",
-"acres_gis": 194
+"source": "Ordinance 261053, Section 1 legal description (excludes the existing core and the Power & Light North plat, taken from the county subdivision layer)",
+"acres_gis": 193
 },
 "geometry": {
 "type": "Polygon",
 "coordinates": [
 [
-[
--94.5795460001887,
-39.10344999988959
-],
 [
 -94.5797369999844,
 39.09980999983742
@@ -174,6 +170,32 @@
 [
 -94.5795460001887,
 39.10344999988959
+],
+[
+-94.5797369999844,
+39.09980999983742
+]
+],
+[
+[
+-94.58450931879591,
+39.09777171414672
+],
+[
+-94.58447094186867,
+39.098598329714285
+],
+[
+-94.58497145709383,
+39.09861671211584
+],
+[
+-94.5850098519874,
+39.09779056455556
+],
+[
+-94.58450931879591,
+39.09777171414672
 ]
 ]
 ]
@@ -187,7 +209,7 @@
 "ordinance": "CS 040722",
 "action": "No new action",
 "acres_stated": null,
-"source": "Inferred: the block Ordinance 261053 excludes from the expanded area; the 2004 boundary itself was not checked",
+"source": "Inferred: the block Ordinance 261053 excludes from the expanded area. The 2004 ordinance (CS 040722) has no boundary text; its plan exhibit is not in the clerk record",
 "acres_gis": 19
 },
 "geometry": {
