@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"One Light","market2024":78000000,"taxable":0},"geometry":{"type":"Point","coordinates":[-94.582274,39.09875]}},{"type":"Feature","properties":{"name":"Two Light","market2024":54257500,"taxable":0},"geometry":{"type":"Point","coordinates":[-94.581772,39.096665]}}]}

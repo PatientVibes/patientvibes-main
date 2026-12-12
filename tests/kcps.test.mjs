@@ -48,3 +48,11 @@ test('waterfalls balance', () => {
   const s = waterfalls(fixture).students.at(-1).value;
   assert.ok(close(s, compute(fixture).lensB_S2a_annual));
 });
+
+test('map parcels add up to the model\'s traced-parcel base value', () => {
+  const parcels = load('../site/kcps/map/parcels_a.geojson').features;
+  assert.equal(parcels.length, 302);
+  const sum = parcels.reduce((a, f) => a + (f.properties.av26 ?? 0), 0);
+  assert.ok(close(sum, fixture.county_base_av), `map ${sum} vs model ${fixture.county_base_av}`);
+  assert.ok(parcels.every((f) => !('owner' in f.properties)), 'owner names must stay off the public map');
+});
