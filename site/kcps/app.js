@@ -210,6 +210,8 @@ function render(from) {
   ].map(([n, S]) => `<tr><th>${n}</th><td>${whole(r[`students_${S}`])}</td><td>${whole(r[`kcps_students_${S}`])}</td>
     <td>${whole(r[`charter_students_${S}`])}</td><td><b>${money(r[`lensB_${S}_annual`])}</b></td></tr>`).join(''));
   set('#netPer', money(r.net_cost_per_kcps_student));
+  set('#askStu', `${money(Math.min(r.lensB_S3_annual, r.lensB_S2b_annual))} to ${money(Math.max(r.lensB_S3_annual, r.lensB_S2b_annual))} a year`);
+  set('#askShare', r.lensA_R3_annual > 0 ? `${(100 * Math.max(r.lensB_S3_annual, r.lensB_S2b_annual) / r.lensA_R3_annual).toFixed(1)}%` : '—');
   set('#lifeYears', `${+r.life_factor.toFixed(2)}`);
 
   const wf = waterfalls(state, abated);
