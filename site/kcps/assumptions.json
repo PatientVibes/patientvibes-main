@@ -265,9 +265,14 @@
      "label": "Our Census estimate for new KC-area rentals",
      "value": 0.01,
      "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/"
+    },
+    {
+     "label": "Power & Light towers, 2020 Census (rough)",
+     "value": 0.02,
+     "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Missouri/"
     }
    ],
-   "why": "No Kansas City or Midwest rate is published. Montgomery County, Maryland publishes official rates from actual enrollment; we use its rate for high-rise apartments (5+ stories) built since 1990. Our own Census check for new Kansas City market-rate rentals gives 0.03-0.04, so 0.076 is on the high side for Kansas City."
+   "why": "No Kansas City or Midwest rate is published. Montgomery County, Maryland publishes official rates from actual enrollment; we use its rate for high-rise apartments (5+ stories) built since 1990. Our own Census check for new Kansas City market-rate rentals gives 0.03-0.04, so 0.076 is on the high side for Kansas City. A real-world check: in 2020, One Light, Two Light and the Power & Light Building apartments had 32 residents under 18 in 934 homes (0.034 per home, all ages); counting only school-age children in public school gives roughly 0.02."
   },
   {
    "id": "sgr_low",
