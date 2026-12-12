@@ -46,7 +46,7 @@ test('waterfalls balance', () => {
     assert.ok(close(sum(students), students.at(-1).value));
   }
   const s = waterfalls(fixture).students.at(-1).value;
-  assert.ok(close(s, compute(fixture).lensB_S2a_annual));
+  assert.ok(close(s, compute(fixture).lensB_MID_annual));
 });
 
 test('map parcels add up to the model\'s traced-parcel base value', () => {
@@ -87,4 +87,10 @@ test('every local file the KCPS page links to exists', () => {
   const local = [...html.matchAll(/href="([^"#:]+\.(?:pdf|xlsx|geojson|json))"/g)].map((m) => m[1]);
   assert.ok(local.includes('Sports_District_KCPS_Brief.pdf') && local.includes('Sports_District_KCPS_Handout.pdf'));
   for (const f of local) assert.ok(existsSync(new URL(`../site/kcps/${f}`, import.meta.url)), `missing ${f}`);
+});
+
+test('the page script parses', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const res = spawnSync(process.execPath, ['--check', new URL('../site/kcps/app.js', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], { encoding: 'utf8' });
+  assert.equal(res.status, 0, res.stderr);
 });

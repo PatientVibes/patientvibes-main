@@ -2,23 +2,23 @@
  "inputs": [
   {
    "id": "kcps_levy",
-   "label": "KCPS levy (2025, TCA 001)",
-   "value": 5.4699,
+   "label": "KCPS levy (2026, TCA 001)",
+   "value": 5.5699,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
-   "method": ""
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
+   "method": "2025 rate was 5.4699 (2025 levy sheet); kept for comparison."
   },
   {
    "id": "capturable_levy",
    "label": "Levies captured as PILOTs (total minus blind pension)",
-   "value": 8.3582,
+   "value": 8.5379,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf ; plan p.11 (PILOT definition excludes blind pension and commercial surcharge)",
-   "accessed": "2026-12-11",
-   "method": "8.3882 total minus 0.0300 blind pension"
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf ; plan p.11 (PILOT definition excludes blind pension and commercial surcharge)",
+   "accessed": "2026-12-12",
+   "method": "8.5679 total minus 0.0300 blind pension"
   },
   {
    "id": "plan_base_av",
@@ -32,13 +32,13 @@
   },
   {
    "id": "county_base_av",
-   "label": "Base assessed value from the plan's own Blight Study, 302 traced Sub-Area A parcels (2026)",
+   "label": "Base assessed value we calculated from the plan's own Blight Study, 302 traced Sub-Area A parcels (2026)",
    "value": 28313324.0,
    "unit": "$",
-   "type": "Plan",
+   "type": "Our estimate",
    "source": "MODESA Plan Ex.11-A Blight Study, Property Valuation & Taxes, pp.159-175 (2026 assessed values), summed for the 302 parcels inside traced Sub-Area A; see ref-base-value-check.md",
-   "accessed": "2026-12-11",
-   "method": ""
+   "accessed": "2026-12-12",
+   "method": "Our calculation from plan data: sum of the Blight Study's 2026 assessed values (Ex.11-A pp.160-175) for the 302 parcels at least half inside our traced Sub-Area A boundary. Re-read from the PDF on 2026-12-12: 0 of ~5,900 cells differ. Threshold sensitivity: 291-312 parcels give $26.7M-$29.3M."
   },
   {
    "id": "plan_full_av",
@@ -56,7 +56,7 @@
    "value": 1620400000.0,
    "unit": "$",
    "type": "Plan",
-   "source": "MODESA Plan Ex.19-A pp.215-217 (construction cost by use; '$1.6B' p.213)",
+   "source": "MODESA Plan Ex.19-A pp.215-217 (construction cost by use; '$1.6 billion' p.212)",
    "accessed": "2026-12-11",
    "method": ""
   },
@@ -131,6 +131,16 @@
    "method": ""
   },
   {
+   "id": "escalation_rate",
+   "label": "Annual escalation in the plan's own revenue projections",
+   "value": 0.03,
+   "unit": "share",
+   "type": "Plan",
+   "source": "MODESA Plan Ex.6-A p.52 ('Projections assume a 3.00% annual escalation')",
+   "accessed": "2026-12-12",
+   "method": "Used to turn the plan's 7.5% discount rate into a real rate for amounts kept in today's dollars: 1.075/1.03 - 1 = 4.37%."
+  },
+  {
    "id": "dev_households",
    "label": "New households in developer's economic study",
    "value": 1250.0,
@@ -151,6 +161,26 @@
    "method": ""
   },
   {
+   "id": "committed_units",
+   "label": "Apartments under construction since March 2025 (first phase)",
+   "value": 429,
+   "unit": "units",
+   "type": "Public data",
+   "source": "https://currentlanding.com/kansas-city-current-breaks-ground-on-riverfront-mixed-use-district/",
+   "accessed": "2026-12-12",
+   "method": "Developer announcement: groundbreaking on a $200 million phase with 429 multifamily homes and 48,000 sq ft of retail. Plan p.14: Project A1 includes existing multifamily uses."
+  },
+  {
+   "id": "future_units",
+   "label": "Inferred future apartments (later phase)",
+   "value": 821,
+   "unit": "units",
+   "type": "Our estimate",
+   "source": "MODESA Plan Ex.19-A p.215 and p.217 (multifamily construction cost by phase)",
+   "accessed": "2026-12-12",
+   "method": "Phase I apartment cost $122,157,750 / 429 = $284,750 per apartment exactly; Phase III apartment cost $233,779,750 / $284,750 = 821 exactly; 429 + 821 = 1,250, the households in Ex.19-A p.213. Inference pending confirmation by the developer."
+  },
+  {
    "id": "child_share_4p",
    "label": "Share of members of 4-person households who are age 5-17",
    "value": 0.3,
@@ -162,23 +192,13 @@
   },
   {
    "id": "public_share",
-   "label": "Share of school-age children (5-17) living in the KCPS boundary enrolled in public school (incl. charter)",
-   "value": 0.85,
+   "label": "Share of all school-age children (5-17) in the KCPS boundary enrolled in public school (incl. charter)",
+   "value": 0.8,
    "unit": "share",
    "type": "Public data",
    "source": "https://censusreporter.org/data/table/?table=B14003&geo_ids=97000US2916400",
-   "accessed": "2026-12-11",
-   "method": "ACS 2020-2024 5-year, table B14003, Kansas City 33 School District (geo 97000US2916400): enrolled in public school age 5-17 = 25,139 (+/-1,280); private = 4,490 (+/-528). 25,139/(25,139+4,490) = 0.848. ACS counts charter as public. Excluding the 1,824 not enrolled gives 0.80 of all 5-17 year-olds. ACS 2024 1-year gives 0.850."
-  },
-  {
-   "id": "plan_units",
-   "label": "Residential units stated in plan",
-   "value": 500.0,
-   "unit": "units",
-   "type": "Plan",
-   "source": "MODESA Plan p.4 ('over 500 residential units')",
-   "accessed": "2026-12-11",
-   "method": ""
+   "accessed": "2026-12-12",
+   "method": "ACS 2020-2024 5-year, table B14003, Kansas City 33 School District (geo 97000US2916400): public school age 5-17 = 25,139; private = 4,490; not enrolled = 1,824. 25,139/31,453 = 0.80. All school-age children is the right denominator when converting residents to students. Excluding the not-enrolled gives 0.85; ACS 2024 1-year gives 0.82 of enrolled."
   },
   {
    "id": "sgr_published",
@@ -189,6 +209,16 @@
    "source": "https://montgomeryplanning.org/wp-content/uploads/2025/09/SGR_FY26-27_Official_Table.pdf",
    "accessed": "2026-12-11",
    "method": "Montgomery County (MD) Planning, official FY2026-2027 student generation rates, Infill impact areas, Multifamily High-rise (5+ stories, built 1990+), K-12 = 0.076 (ES 0.039, MS 0.016, HS 0.020). Counts actual MCPS enrollees per unit; covers all tenures and bedroom sizes. Not Midwest; no KC or Midwest published rate was found. KC cross-check from ACS 2020-2024 PUMS (our tabulation): 0.03-0.04 for new market-rate rentals with a 70% studio/1BR, 30% 2BR mix, so 0.076 is conservative (high) for KC."
+  },
+  {
+   "id": "sgr_local",
+   "label": "Public school students per apartment, central case (downtown towers)",
+   "value": 0.02,
+   "unit": "students per unit",
+   "type": "Our estimate",
+   "source": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Missouri/",
+   "accessed": "2026-12-12",
+   "method": "2020 Census blocks holding One Light, Two Light and the Power & Light Building apartments: 32 residents under 18 in 934 homes (0.034 per home). About 70% of under-18s are 5-17 and 80% of those attend public school: 0.034 x 0.7 x 0.8 = 0.019, rounded to 0.02. Residents, not enrolled students; block counts carry Census privacy noise."
   },
   {
    "id": "sgr_low",
@@ -211,14 +241,24 @@
    "method": "Missouri Charter Public School Association, 'Missouri Charter School Enrollment Report 2014-2026' (Feb 2026), Kansas City Key Statistics, 2025-26: charter PK-12 13,375; district PK-12 15,099; total 28,474; 'Percentage of Students in Charters 47.0%'. Measures enrollment (PK-12), not residence; KC charters must be located in the KCPS boundary. Consistent with Beacon (May 2026): charters 'more than 13,000' vs about 15,000 at KCPS."
   },
   {
+   "id": "net_new_share",
+   "label": "Share of those students who are new to the district",
+   "value": 1.0,
+   "unit": "share",
+   "type": "Our estimate",
+   "source": "Conservative assumption; no public data",
+   "accessed": "2026-12-12",
+   "method": "100% assumes every student living in the new apartments is new to the KCPS boundary. Students moving from elsewhere in the district add no district-wide enrollment, so the true share is lower."
+  },
+  {
    "id": "cost_per_student",
-   "label": "KCPS spending per student not paid by federal funds (FY2023-24)",
+   "label": "KCPS average spending per student not paid by federal funds (FY2023-24): an average-cost proxy",
    "value": 13130.0,
    "unit": "USD per student per year",
    "type": "Our estimate",
    "source": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/ (Census FY2024 school finance: PPCSTOT $19,265; federal revenue $90.149M / 14,694 students = $6,135)",
    "accessed": "2026-12-12",
-   "method": "Census current spending per student $19,265 minus federal revenue per student $6,135 (incl. ESSER). A new market-rate student brings no federal aid and does not draw federally funded (poverty, disability, ESSER) spending. Average, not marginal: the added cost of a few students spread across schools is lower."
+   "method": "Census current spending per student $19,265 minus federal revenue per student $6,135. Average-cost proxy, not a measured marginal cost: a few dozen students spread across schools with room may cost much less; a cluster that needs a new classroom or bus route may cost more. FY2024 federal revenue includes pandemic relief (ESSER), which is ending, so the non-federal share of future spending may be higher. Which schools would serve Current Landing, and their spare capacity, is information KCPS can supply."
   },
   {
    "id": "state_aid_per_student",
@@ -253,61 +293,61 @@
   {
    "id": "levy_city",
    "label": "City of Kansas City levy",
-   "value": 1.5073,
+   "value": 1.5485,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
   },
   {
    "id": "levy_hnd",
    "label": "Handicapped workshop levy",
-   "value": 0.0728,
+   "value": 0.0765,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
   },
   {
    "id": "levy_jrcolg",
    "label": "Metropolitan Community College levy",
-   "value": 0.1767,
+   "value": 0.1822,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
   },
   {
    "id": "levy_library",
    "label": "KC Public Library levy",
-   "value": 0.479,
+   "value": 0.502,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
   },
   {
    "id": "levy_mental",
    "label": "Mental health levy",
-   "value": 0.0969,
+   "value": 0.1018,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
   },
   {
    "id": "levy_county",
    "label": "Jackson County levy",
-   "value": 0.5556,
+   "value": 0.507,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
   },
   {
@@ -316,18 +356,28 @@
    "value": 0.03,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
+  },
+  {
+   "id": "levy_srsvc",
+   "label": "Senior services fund levy (2026, TCA 001)",
+   "value": 0.05,
+   "unit": "$/100 AV",
+   "type": "Public data",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
+   "method": "New in 2026."
   },
   {
    "id": "levy_total",
    "label": "Total levy, TCA 001 (excl. commercial surcharge)",
-   "value": 8.3882,
+   "value": 8.5679,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
   },
   {
@@ -336,8 +386,8 @@
    "value": 1.437,
    "unit": "$/100 AV",
    "type": "Public data",
-   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf (TCA 001, 2025 levy)",
-   "accessed": "2026-12-11",
+   "source": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf (TCA 001, 2026 levy)",
+   "accessed": "2026-12-12",
    "method": ""
   }
  ]

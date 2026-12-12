@@ -3,12 +3,14 @@ import { compute, problems, waterfalls } from './model.js';
 const $ = (s) => document.querySelector(s);
 const PCT_UNITS = new Set(['share', 'ratio']);
 const SLIDERS = [
-  { id: 'plan_units', label: 'Apartments built', min: 0, max: 2000, step: 10,
-    what: 'How many apartments the project builds. The student chart multiplies this by the students-per-apartment rate below.' },
-  { id: 'sgr_published', label: 'Public school students per apartment', min: 0, max: 0.5, step: 0.001,
+  { id: 'sgr_local', label: 'Public school students per apartment', min: 0, max: 0.5, step: 0.001,
     what: 'On average, how many public school students (K-12, district and charter) live in each new apartment.' },
+  { id: 'future_units', label: 'Future apartments (inferred)', min: 0, max: 3000, step: 1,
+    what: 'Apartments still to be built after the 429 already under construction. The student chart uses all apartments.' },
+  { id: 'net_new_share', label: 'Share of those students new to the district', min: 0, max: 1, step: 0.01,
+    what: 'A child who moves into the new apartments from elsewhere in the KCPS boundary adds no district-wide enrollment. Only students new to the district add cost.' },
   { id: 'charter_share', label: 'Share of those students in charter schools', min: 0, max: 1, step: 0.01,
-    what: 'Students who attend charter schools are funded through the state, not by KCPS directly, so only the rest add to KCPS\'s cost.' },
+    what: 'Charter funding is administered through the state. The model assumes no additional direct payment by KCPS to charter schools, so only students attending KCPS add to its cost.' },
   { id: 'cost_per_student', label: 'KCPS cost per student', min: 5000, max: 25000, step: 5,
     what: 'What KCPS spends per student from its own and state money, each year.' },
   { id: 'state_aid_per_student', label: 'State aid per added student', min: 0, max: 15000, step: 50,
@@ -19,28 +21,28 @@ const SLIDERS = [
     what: 'The taxable (assessed) value of Sub-Area A once everything is built. Assessed value is 19% of market value for apartments and 32% for commercial property.' },
   { id: 'abated', label: 'Extra share of new value tax-exempt or abated', min: 0, max: 1, step: 0.01, local: true,
     what: 'Part of the new value that pays no tax at all, because Port KC owns it or it has a tax abatement. That value sends nothing to the project fund and nothing to KCPS.',
-    why: 'Starts at 0%, the ceiling case where every new building is fully taxable. Downtown precedent: One Light ($78.0 million) and Two Light ($54.3 million) had $0 taxable value every year from 2020 to 2024 under Chapter 353 abatements and TIF (Jackson County parcel records). This slider changes the chart only; the tables and headline figures stay at the fully taxable ceiling.',
+    why: 'Starts at 0%, the ceiling case where every new building is fully taxable. Downtown precedent: One Light ($78.0 million) and Two Light ($54.3 million) had $0 taxable value every year from 2020 to 2024 under Chapter 353 abatements and TIF (Jackson County parcel records). This slider changes the chart and the “sent to the project fund” card; the exposure figures and tables stay at the fully taxable ceiling.',
     link: { text: 'Jackson County parcel records', url: 'https://jcgis.jacksongov.org/arcgis/rest/services/ParcelViewer/ParcelsAscendRelate/FeatureServer/2' } },
 ];
 
 // Explanations for the headline figures, charts and table columns (filled into [data-tip] spots).
 const TIPS = {
-  'hl-prop': 'New assessed value captured × KCPS\'s tax rate ($5.4699 per $100). The low end is built up from the developer\'s $1.6 billion construction program; the high end uses the plan\'s own base and full value (p.17). It is a ceiling: it assumes every new building pays full tax.',
-  'hl-life': 'Each year\'s amount added up over the deal. Value rises in a straight line to full build-out, then holds. In 2025 dollars at 2025 tax rates, with no growth, so it is conservative if values rise.',
-  'hl-npv': 'The same yearly amounts discounted at 7.5%, the rate the plan itself uses (Ex. 6-A, p.52): what the whole stream is worth in today\'s money.',
-  'hl-stu': 'Students × net cost to KCPS per student, for the case where the deal is what gets the project built. Low end: our Census rate for new Kansas City-area rentals × 500 units. High end: Montgomery County, Maryland\'s rate × 1,250 households.',
-  'hl-4p': 'The developer\'s consultant valued the 1,250 households\' spending at four-person household incomes (Ex. 19-A, p.213). If the households really were that size: 1,250 × 4 people × 30% school-age × 85% in public school.',
+  'hl-prop': 'New assessed value captured × KCPS\'s 2026 tax rate ($5.5699 per $100). The low end is built up from the developer\'s $1.6 billion construction program; the high end uses the plan\'s own base and full value (p.17). It is exposure, not a forecast of loss: it assumes every new building is fully taxable and would be built anyway.',
+  'hl-life': 'Each year\'s amount added up over the deal. Value rises in a straight line to full build-out, then holds. In today\'s dollars at 2026 tax rates.',
+  'hl-npv': 'The same yearly amounts in today\'s money. The plan discounts at 7.5% and grows its projections 3% a year (Ex. 6-A, p.52); since these amounts are in today\'s dollars, we use the matching real rate, about 4.4%.',
+  'hl-abated': 'The plan-as-written figure with the exempt or abated share from the bottom slider in "Try it" taken out. Exempt or abated value sends nothing to the project fund and nothing to KCPS.',
+  'hl-stu': 'All 1,250 apartments × 0.02 public school students per apartment (downtown towers, 2020 Census) × net cost to KCPS per student, for the case where the deal is what gets the project built. The range runs from the Jackson County Census rate (0.01) to Montgomery County, Maryland\'s high-rise rate (0.076).',
   'wf-prop': 'Starts with KCPS\'s tax on the full build-out value. Red bars are what KCPS doesn\'t get: the tax on new value sent to the project fund, and tax lost to exempt or abated property (bottom slider). The last bar is what KCPS keeps: its tax on the frozen base.',
-  'wf-stu': 'Uses the plan\'s apartments × the student rate. Starts with what KCPS would spend on the students who attend KCPS, then subtracts state aid and Prop C sales tax that follow them, and adds any direct payments to charters. The last bar is KCPS\'s net yearly cost.',
+  'wf-stu': 'Uses all apartments × the student rate × the share new to the district. Starts with what KCPS would spend on the students who attend KCPS, then subtracts state aid and Prop C sales tax that follow them, and adds any direct payments to charters. The last bar is KCPS\'s net yearly cost.',
   'map': 'Sub-Area boundaries and project areas A1-A14 were traced from the plan\'s Exhibit 2.2-A map and are approximate (about 25 meters). The plan\'s legal descriptions (Exhibits 1.1-1.2) are the authority. Parcels, values and TIF tags come from Jackson County GIS and the plan\'s Blight Study (Ex. 11-A); a parcel is shown if at least half of it lies inside the traced outline. District lines: Missouri DESE. Owner names are left off on purpose.',
   'col-captured': 'Assessed value at full build-out minus the base. This is the value whose taxes go to the project fund instead of to KCPS and the other districts.',
-  'col-kcps': 'Captured value × KCPS\'s rate ($5.4699 per $100), per year at full build-out.',
-  'col-all': 'Captured value × every rate the plan captures ($8.3582 per $100: all districts except the blind pension levy).',
+  'col-kcps': 'Captured value × KCPS\'s 2026 rate ($5.5699 per $100), per year at full build-out.',
+  'col-all': 'Captured value × every rate the plan captures ($8.5379 per $100 in 2026: all districts except the blind pension levy).',
   'col-life': 'The yearly KCPS amount added up over the deal, with a straight-line phase-in.',
-  'col-npv': 'The same stream discounted at the plan\'s 7.5% rate.',
+  'col-npv': 'The same stream in today\'s money, at the real rate matching the plan\'s 7.5% discount rate and 3% escalation.',
   'col-students': 'Public school students living in the new housing: district and charter.',
-  'col-kcpsstu': 'Students attending KCPS: all students × (1 − charter share).',
-  'col-charter': 'Students attending charter schools. Their funding comes through the state, not from KCPS directly.',
+  'col-kcpsstu': 'Students new to the district who attend KCPS: students × share new × (1 − charter share).',
+  'col-charter': 'Students new to the district who attend charter schools. Their funding comes through the state, not from KCPS directly.',
   'col-net': 'KCPS students × (cost per student − state aid − Prop C), plus any direct payments to charters.',
 };
 
@@ -190,8 +192,10 @@ function render(from) {
   set('#hl-prop', `${money(r.lensA_R3_annual)} to ${money(r.lensA_R1_annual)} <small>a year</small>`);
   set('#hl-life', `${money(r.lensA_R3_life)} to ${money(r.lensA_R1_life)}`);
   set('#hl-npv', `${money(r.lensA_R3_npv)} to ${money(r.lensA_R1_npv)}`);
-  set('#hl-stu', `${money(Math.min(r.lensB_S3_annual, r.lensB_S2b_annual))} to ${money(Math.max(r.lensB_S3_annual, r.lensB_S2b_annual))} <small>a year</small>`);
-  set('#hl-4p', `${whole(r.students_S1)} students, ${money(r.lensB_S1_annual)} a year`);
+  set('#hl-stu', `${money(r.lensB_MID_annual)} <small>a year (range ${money(r.lensB_LO_annual)} to ${money(r.lensB_HI_annual)})</small>`);
+  set('#hl-4p', `${whole(r.students_STRESS)} students, ${money(r.lensB_STRESS_annual)} a year`);
+  set('#hl-abpct', `${+(abated * 100).toFixed(0)}%`);
+  set('#hl-abated', `${money(r.increase_R1 * (1 - abated) * state.kcps_levy / 100)} <small>a year</small>`);
   set('#hl-term', `${state.deal_term_years} years`);
 
   set('#propTable', [
@@ -203,15 +207,16 @@ function render(from) {
     <td>${money(r[`lensA_${R}_life`])}</td><td>${money(r[`lensA_${R}_npv`])}</td></tr>`).join(''));
 
   set('#stuTable', [
-    ['If households are the four-person size used for the developer\'s spending estimate', 'S1'],
-    [`Published rate × ${whole(state.dev_households)} households`, 'S2b'],
-    [`Published rate × ${whole(state.plan_units)} units (plan)`, 'S2a'],
-    [`Low rate × ${whole(state.plan_units)} units`, 'S3'],
+    ['Central: downtown towers\' rate × all apartments', 'MID'],
+    ['Low: Jackson County Census rate × all apartments', 'LO'],
+    ['High: Montgomery County, Maryland rate × all apartments', 'HI'],
+    ['Stress test, not a forecast: four-person households (see below)', 'STRESS'],
   ].map(([n, S]) => `<tr><th>${n}</th><td>${whole(r[`students_${S}`])}</td><td>${whole(r[`kcps_students_${S}`])}</td>
     <td>${whole(r[`charter_students_${S}`])}</td><td><b>${money(r[`lensB_${S}_annual`])}</b></td></tr>`).join(''));
+  set('#stuSplit', `the ${whole(state.committed_units)} apartments already under construction account for about ${whole(r.students_MID_committed)} students and ${money(r.lensB_MID_committed_annual)} a year, and the ${whole(state.future_units)} inferred future apartments for about ${whole(r.students_MID_future)} students and ${money(r.lensB_MID_future_annual)} a year`);
   set('#netPer', money(r.net_cost_per_kcps_student));
-  set('#askStu', `${money(Math.min(r.lensB_S3_annual, r.lensB_S2b_annual))} to ${money(Math.max(r.lensB_S3_annual, r.lensB_S2b_annual))} a year`);
-  set('#askShare', r.lensA_R3_annual > 0 ? `${(100 * Math.max(r.lensB_S3_annual, r.lensB_S2b_annual) / r.lensA_R3_annual).toFixed(1)}%` : '—');
+  set('#askStu', `${money(r.lensB_MID_annual)} a year at our central estimate and ${money(r.lensB_HI_annual)} at the high rate`);
+  set('#askShare', r.res_kcps_tax > 0 ? `${(100 * r.housing_share_MID).toFixed(1)}% and ${(100 * r.housing_share_HI).toFixed(1)}%` : '—');
   set('#lifeYears', `${+r.life_factor.toFixed(2)}`);
 
   const wf = waterfalls(state, abated);

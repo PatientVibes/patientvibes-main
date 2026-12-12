@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Draft: remove the next line when the group approves publishing. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>The Downtown Sports District plan and public schools in the KCPS boundary</title>
 <style>
@@ -16,7 +15,7 @@
   h3 { font-size:15px; margin:20px 0 6px; }
   p { margin:8px 0; } .muted, small { color:var(--muted); }
   a { color:var(--accent); }
-  .draft { background:#fff4d6; border:1px solid #f0d58a; border-radius:8px; padding:8px 12px; font-size:14px; }
+  .notice { background:#eef2f7; border:1px solid #c9d4e3; border-radius:8px; padding:8px 12px; font-size:14px; }
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin:14px 0; }
   .card { border:1px solid var(--line); border-radius:10px; padding:12px; }
   .card .k { font-size:13px; color:var(--muted); }
@@ -72,6 +71,7 @@
   .arealabel::before { display:none; }
   @media (max-width:760px) { #kcpsmap { height:380px; } }
   ul.tight { margin:6px 0; padding-left:20px; } ul.tight li { margin:4px 0; }
+  .lead { font-size:18px; } .q { border-left:0; background:#f3f6fa; padding:10px 14px; border-radius:8px; }
   .asks { display:grid; gap:12px; }
   .ask { border:1px solid var(--line); border-radius:10px; padding:4px 16px; }
   .ask h3 { margin:12px 0 4px; }
@@ -86,24 +86,38 @@
 </head>
 <body>
 <main>
-  <p class="draft"><b>Draft for review.</b> Independent analysis from public documents, not produced by the City, KCPS or the developer.</p>
-  <h1>The Downtown Sports District plan and public schools in the KCPS boundary</h1>
-  <p class="muted">Every number on this page is calculated live from the assumptions at the bottom. Change any of them and everything updates. Assumptions last updated <span id="updated"></span>.</p>
+  <p class="notice"><b>Independent public-interest analysis &middot; Updated December 12, 2026</b><br>Prepared from publicly available records. Estimates are subject to revision as additional financial and development documents become available. This analysis is independent of the City, KCPS and the developer.</p>
+  <h1>What will the Downtown Sports District cost Kansas City public schools?</h1>
+  <p class="lead"><b>The published plan does not give Council or the public enough information to answer that.</b> Two analyses that Missouri law requires are missing from it, its starting property value is about $84 million higher than its own parcel records support, and some of what it counts as new was already under construction.</p>
+  <p class="q">The question that ties it together: <b>what additional public benefit is Kansas City buying with this incentive, and what costs does it move to public schools?</b></p>
+  <p class="muted">Figures on this page are calculated live from the assumptions at the bottom. Changing an assumption updates the figures, tables and charts; the property-tax exposure stays at the fully taxable ceiling, and the exempt share you set in "Try it" is shown in its own card. Assumptions last updated <span id="updated"></span>.</p>
   <p id="changedNote" hidden>You are viewing changed assumptions (highlighted below). <button id="resetAll2" onclick="document.getElementById('resetAll').click()">Back to sourced values</button></p>
   <p id="problems" hidden></p>
-
+  <h2>What the published plan leaves out</h2>
+  <p>Missouri's MODESA law lists what a plan must contain (<a href="https://revisor.mo.gov/main/OneSection.aspx?section=99.942">RSMo 99.942</a>). Two required analyses and the property-tax revenue projection are missing from the published plan. Separate documents may exist; if they do, they are not in the plan Council is asked to approve.</p>
+  <ul class="tight">
+    <li><b>The school-district fiscal impact study</b>, required by RSMo 99.942.3(6). The plan says its cost-benefit analysis includes one for each school district (p.20). Exhibit 13-A, where it belongs (p.200), reads only "Attached."</li>
+    <li><b>The economic feasibility analysis</b>, required by RSMo 99.942.3(8): a pro forma showing the return the project would earn without public help, and how much help it needs to attract private investment. Exhibit 14-A (p.201) is a title page with nothing after it.</li>
+    <li><b>A property-tax revenue projection.</b> The revenue projections (Exhibit 6-A, p.52) have columns for sales and income taxes only, and Exhibit 8 (p.55) is marked "[Reserved]."</li>
+  </ul>
+  <h2>What doesn't add up</h2>
+  <ul class="tight">
+    <li><b>The starting value.</b> The plan states a base of $112,640,504 (p.17). The plan's own Blight Study lists 2026 assessed values that add up to $28.3 million for the 302 parcels we traced inside Sub-Area A, about $84 million less. Counting edge parcels differently moves our figure only between $26.7 million and $29.3 million. A lower base means more new value is diverted. The City should publish the parcel-by-parcel schedule behind the $112.6 million and the $645.1 million full value.</li>
+    <li><b>Apartments already under way.</b> The developer broke ground on a first phase with 429 apartments in March 2025 (<a href="https://currentlanding.com/kansas-city-current-breaks-ground-on-riverfront-mixed-use-district/">announcement</a>), and the plan's Project A1 includes "existing" multifamily uses (p.14). The plan's construction costs price those apartments at exactly $284,750 each; the later phase's apartment cost divides by that to exactly 821 more. Together they make the 1,250 households in the developer's economic study. How much of the benefit credited to this deal was already committed before it was proposed?</li>
+    <li><b>An unreconciled modeling assumption.</b> The developer's consultant estimated the households' spending at four-person incomes, 120% of area median for market-rate units (p.213), but entered both apartment phases in the model's "Households 50-70k" spending category (p.214). The published report doesn't explain how the two fit.</li>
+  </ul>
+  <h2>What is at stake if every new building were fully taxable</h2>
   <div class="cards">
-    <div class="card"><div class="k" data-tip="hl-prop">KCPS property tax sent to the project fund at full build-out, if the buildings are fully taxable</div><div class="v" id="hl-prop"></div></div>
+    <div class="card"><div class="k" data-tip="hl-prop">KCPS property-tax exposure per year at full build-out, if every new building is fully taxable</div><div class="v" id="hl-prop"></div></div>
     <div class="card"><div class="k" data-tip="hl-life">Over the deal (<span id="hl-term"></span>), in today's dollars</div><div class="v" id="hl-life"></div></div>
-    <div class="card"><div class="k" data-tip="hl-npv">Present value at the plan's discount rate</div><div class="v" id="hl-npv"></div></div>
-    <div class="card"><div class="k" data-tip="hl-stu">Net cost of new students to KCPS (published and low rates)</div><div class="v" id="hl-stu"></div></div>
-    <div class="card"><div class="k" data-tip="hl-4p">If households are the four-person size the developer's consultant used</div><div class="v" id="hl-4p"></div></div>
+    <div class="card"><div class="k" data-tip="hl-npv">Present value at the plan's own rates</div><div class="v" id="hl-npv"></div></div>
+    <div class="card"><div class="k" data-tip="hl-abated">Sent to the project fund per year with <span id="hl-abpct"></span> of new value exempt or abated (plan as written)</div><div class="v" id="hl-abated"></div></div>
+    <div class="card"><div class="k" data-tip="hl-stu">Net yearly cost of new students to KCPS, central estimate</div><div class="v" id="hl-stu"></div></div>
   </div>
-  <p class="muted">The property-tax figures are a ceiling. The plan expects Port KC to own some buildings, its revenue projections (Exhibit 6-A) include no property-tax payments, and nearby One Light and Two Light have had $0 taxable value every year on record under tax abatements.</p>
-
+  <p class="muted">These are exposure, not KCPS's loss. Three amounts differ: <b>exposure</b>, the KCPS tax on all the new value; <b>redirected</b>, what actually reaches the project fund, which falls when buildings are exempt or abated; and <b>foregone</b>, what KCPS would have received without the deal. Foregone depends on what would be built without the incentive, which is what the missing feasibility analysis is supposed to show. The plan expects Port KC to own some improvements (pp.5, 18), and exempt-owned property pays no PILOTs for 25 years.</p>
   <h2 data-tip="map">Where it is</h2>
-  <p class="muted">Both sub-areas lie entirely inside the KCPS district (Kansas City 33). Tap a parcel for its assessed values. The 302 parcels shown add up to $28.3 million of assessed value in the plan's own 2026 figures, the base used in the "upper case" below. The Sports District is one of four MODESA 2.0 areas before Council this month. "All four MODESA 2.0 areas" adds Downtown East, the expanded Power &amp; Light area and the original 2004 core, drawn from the ordinances' street descriptions.</p>
-  <div class="tools"><button id="mapDowntown">Downtown</button><button id="mapOthers">All four MODESA 2.0 areas</button><button id="mapKcps">Whole KCPS district</button></div>
+  <p class="muted">Both sub-areas lie entirely inside the KCPS district (Kansas City 33). Tap a parcel for its assessed values. The 302 parcels shown add up to $28.3 million of assessed value in the plan's own 2026 figures, the base used in the "upper case" below. The Sports District is one of three new MODESA 2.0 areas before Council this month; the original 2004 Power &amp; Light area already exists. "All four MODESA areas" adds Downtown East, the expanded Power &amp; Light area and the original 2004 core, drawn from the ordinances' street descriptions.</p>
+  <div class="tools"><button id="mapDowntown">Downtown</button><button id="mapOthers">All four MODESA areas</button><button id="mapKcps">Whole KCPS district</button></div>
   <div id="kcpsmap"></div>
 
   <h2>Try it</h2>
@@ -116,40 +130,41 @@
     </div>
   </div>
 
-  <h2>KCPS property tax sent to the project fund</h2>
+  <h2>KCPS property-tax exposure</h2>
   <p>If the development would happen anyway, KCPS's share of the diverted tax is revenue it would otherwise have received. Missouri's school funding formula fixes each district's local share at an earlier year's level (RSMo 163.011), so new property value does not reduce state aid.</p>
   <div class="scroll"><table>
     <thead><tr><th>Scenario</th><th data-tip="col-captured">New assessed value captured</th><th data-tip="col-kcps">KCPS per year</th><th data-tip="col-all">All districts per year</th><th data-tip="col-life">KCPS over the deal</th><th data-tip="col-npv">Present value</th></tr></thead>
     <tbody id="propTable"></tbody></table></div>
-  <p class="muted">Totals over the deal assume value rises in a straight line to full build-out, then holds for the rest of the term at 2025 tax rates (equal to <span id="lifeYears"></span> full years). The upper case applies only if the plan's full value was estimated on its own; if it was built as the plan's base plus new value, a lower base would not add to it.</p>
-
+  <p class="muted">Totals over the deal assume value rises in a straight line to full build-out, then holds for the rest of the term at 2026 tax rates (equal to <span id="lifeYears"></span> full years). Each project's 25 years start at its own ordinance, and later projects can be approved up to 15 years after the plan, so capture across the area could run into the 2060s; this table uses one term for everything. The upper case applies only if the plan's full value was estimated on its own; if it was built as the plan's base plus new value, a lower base would not add to it.</p>
   <h2>New students from the new housing</h2>
-  <p>If the development happens only because of the deal, KCPS loses no revenue it has today, but students who move in arrive with no new residential property tax behind them for the length of the deal.</p>
+  <p>If the development happens only because of the deal, KCPS loses no revenue it has today, but students who move in arrive with no new residential property tax behind them for the length of the deal. We count all 1,250 apartments: 429 under construction since March 2025 and 821 inferred future ones.</p>
   <div class="scroll"><table>
-    <thead><tr><th>Scenario</th><th data-tip="col-students">Public school students</th><th data-tip="col-kcpsstu">Attending KCPS</th><th data-tip="col-charter">Attending charters</th><th data-tip="col-net">Net yearly cost to KCPS</th></tr></thead>
+    <thead><tr><th>Scenario</th><th data-tip="col-students">Public school students living there</th><th data-tip="col-kcpsstu">Net new, attending KCPS</th><th data-tip="col-charter">Net new, attending charters</th><th data-tip="col-net">Net yearly cost to KCPS</th></tr></thead>
     <tbody id="stuTable"></tbody></table></div>
-  <p class="muted">Net cost per added KCPS student: <b id="netPer"></b> (spending not paid by federal funds, minus state aid and Prop C). These are averages; a few dozen students spread across schools cost less. The four-person row follows the developer's consultant, who valued the 1,250 households' spending at four-person household incomes (Ex. 19-A, p.213).</p>
-
+  <p class="muted">In the central case, <span id="stuSplit"></span>. Net cost per added KCPS student: <b id="netPer"></b>, an average-cost proxy (spending not paid by federal funds, minus state aid and Prop C). The real added cost depends on which schools serve Current Landing and whether they have room, which KCPS can say. The share of students who are new to the district starts at 100%, the conservative case.</p>
+  <details class="more"><summary>Stress test: the developer's four-person household assumption</summary>
+    <p>The developer's consultant valued the 1,250 households' spending at four-person household incomes (Ex. 19-A, p.213). Earning a four-person income does not mean four people live there, so this is not a forecast. If the households really were that size: <b id="hl-4p"></b> (1,250 × 4 people × 30% school-age × 80% in public school).</p>
+  </details>
   <h2 id="asks">What we're asking for</h2>
   <p>Three narrow asks, each modeled on an existing law. None of them stops the development.</p>
   <div class="asks">
     <div class="ask">
-      <h3>1. Finish the school study before the vote</h3>
-      <p><b>The ask:</b> hold Ordinance 261054 until Exhibit 13-A, the school-district fiscal impact study, is complete and KCPS has had time to review it.</p>
-      <p><b>Where it comes from:</b> Missouri's MODESA law requires "a cost-benefit analysis showing the economic impact" on each school district in the area (<a href="https://revisor.mo.gov/main/OneSection.aspx?section=99.942">RSMo 99.942.3(6)</a>). Section 4F of the ordinance has Council find that the analysis was prepared. Exhibit 13-A (plan p.200) reads only "Attached."</p>
-      <p><b>Why it works:</b> it asks Council to follow its own required finding, not to oppose the project. On Dec 17 only Project A1 is up, so a short delay costs little. It has been done before: in 2004, Council's ordinance for the original Power &amp; Light plan found that the school-district analysis "has been prepared and is attached to the Plan as Exhibit 13" (<a href="https://clerk.kcmo.gov/LegislationDetail.aspx?ID=5485010&amp;GUID=03C8A565-03A5-4921-83BB-A0E10F793A19">Ordinance 040722</a>, Section 3(g)).</p>
+      <h3>1. Publish the missing analyses before the vote</h3>
+      <p><b>The ask:</b> hold Ordinance 261054 until Exhibit 13-A (the school-district fiscal impact study) and Exhibit 14-A (the economic feasibility analysis) are public, with time for review and a written response from KCPS.</p>
+      <p><b>Where it comes from:</b> Missouri's MODESA law requires both: a cost-benefit analysis with a fiscal impact study for each school district, and a pro forma showing the return without public help (<a href="https://revisor.mo.gov/main/OneSection.aspx?section=99.942">RSMo 99.942.3(6) and (8)</a>). The ordinance has Council find that they were prepared.</p>
+      <p><b>Why it works:</b> it asks Council to follow its own required findings, not to oppose the project. It has been done before: in 2004, Council's ordinance for the original Power &amp; Light plan found that the school-district analysis "has been prepared and is attached to the Plan as Exhibit 13" (<a href="https://clerk.kcmo.gov/LegislationDetail.aspx?ID=5485010&amp;GUID=03C8A565-03A5-4921-83BB-A0E10F793A19">Ordinance 040722</a>, Section 3(g)).</p>
     </div>
     <div class="ask">
-      <h3>2. Pay KCPS for each student the new apartments add</h3>
-      <p><b>The ask:</b> a term in the development agreement that pays KCPS each year for net new students living in the plan's new housing: students × KCPS's cost per student, minus any added state aid, capped at a share of the housing's diverted tax.</p>
-      <p><b>Where it comes from:</b> Illinois TIF law requires exactly this for TIF-assisted housing (<a href="https://codes.findlaw.com/il/chapter-65-municipalities/il-st-sect-65-5-11-74-4-3/">65 ILCS 5/11-74.4-3(q)(7.5)</a>).</p>
-      <p><b>Why it works:</b> it costs little if few families move in, as our estimates suggest, and it protects KCPS if more do. At the assumptions on this page it would cost <b id="askStu"></b>, about <b id="askShare"></b> of KCPS's diverted property tax.</p>
+      <h3>2. Pay KCPS for each net new student the new apartments add</h3>
+      <p><b>The ask:</b> a term in the development agreement that pays KCPS each year for net new students living in the plan's new housing: students × KCPS's cost per student, minus any added state aid. It is paid from the project fund, with a minimum the City guarantees if the housing pays little or no tax, so the payment does not vanish when the protection is most needed. Students are counted from KCPS enrollment records, and the payment is reconciled each year against actual enrollment.</p>
+      <p><b>Where it comes from:</b> Illinois TIF law requires a per-student payment for TIF-assisted housing (<a href="https://codes.findlaw.com/il/chapter-65-municipalities/il-st-sect-65-5-11-74-4-3/">65 ILCS 5/11-74.4-3(q)(7.5)</a>).</p>
+      <p><b>Why it works:</b> it costs little if few families move in and protects KCPS if more do. At the assumptions on this page it would cost <b id="askStu"></b>: <b id="askShare"></b> of KCPS's tax on the apartments.</p>
     </div>
     <div class="ask">
       <h3>3. Keep KCPS whole on buildings that pay no tax</h3>
-      <p><b>The ask:</b> for buildings Port KC owns or that are abated, a payment to KCPS of at least its share of the tax the building would otherwise pay, or a compensation agreement negotiated with KCPS.</p>
-      <p><b>Where it comes from:</b> in Ohio, long or large TIFs need the school board's approval unless the district is paid what it would have received, and the board can approve in exchange for compensation (<a href="https://codes.ohio.gov/ohio-revised-code/section-5709.40">ORC 5709.40</a>, <a href="https://codes.ohio.gov/ohio-revised-code/section-5709.82">5709.82</a>). Missouri already guarantees ambulance and fire districts 50&ndash;100% of their taxes on abated property (<a href="https://revisor.mo.gov/main/OneSection.aspx?section=353.110">RSMo 353.110.4</a>); schools get only a written statement.</p>
-      <p><b>Why it works:</b> the plan's own revenue projections include no property tax, and nearby One Light and Two Light have paid KCPS nothing. Without this, much of the new value may never reach KCPS at all. KCPS asked for "significantly increased PILOTs" and clawbacks in its Oct 15 letter on the expanded Power &amp; Light plan.</p>
+      <p><b>The ask:</b> for each building Port KC owns or that is abated, KCPS receives at least its share of the tax the building would owe if fully taxable, minus any payment KCPS already receives from it, or a compensation agreement negotiated with KCPS. Payments under Ask 2 for the same building count toward this, so KCPS is not paid twice.</p>
+      <p><b>Where it comes from:</b> in Ohio, long or large TIFs need the school board's approval unless the district is paid what it would have received, and the board can approve in exchange for compensation (<a href="https://codes.ohio.gov/ohio-revised-code/section-5709.40">ORC 5709.40</a>, <a href="https://codes.ohio.gov/ohio-revised-code/section-5709.82">5709.82</a>). Missouri's Chapter 353 already guarantees ambulance and fire districts 50&ndash;100% of their taxes on abated property (<a href="https://revisor.mo.gov/main/OneSection.aspx?section=353.110">RSMo 353.110.4</a>); MODESA has no such protection for schools. The mechanism already exists here: Port KC collects &ldquo;Tax Compliance Payments&rdquo; from its development partners and distributes them to the taxing jurisdictions, $4,810,543 in the year ended April 30, 2025 (<a href="https://portkc.com/wp-content/uploads/2025/09/Port-Authority-of-Kansas-City-Missouri-Financial-Statements-Audit-Report-for-the-year-ended-April-30-2025.pdf">Port KC audit</a>). For scale, KCPS&rsquo;s own audit reports a gross tax abatement impact of $52.9 million from City incentive programs in fiscal 2024, offset by $3.07 million in payments received (<a href="https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5738/Kcps/6641e595-4329-41ad-bbb0-807cda75b472/FY24_Annual_Comprehensive_Financial_Report.pdf">FY2024 ACFR</a>, Note 12).</p>
+      <p><b>Why it works:</b> the plan's own revenue projections include no property tax. Nearby One Light and Two Light have had $0 taxable value every year on record; the towers make flat yearly payments to the taxing districts, but how much reaches KCPS is not public. Without this, much of the new value may never reach KCPS. KCPS asked for "significantly increased PILOTs" and clawbacks in its Oct 15 letter on the expanded Power &amp; Light plan.</p>
     </div>
   </div>
   <details class="more"><summary>Other precedents the group could cite</summary>
@@ -177,7 +192,7 @@
     <li><a href="KCPS_Impact_Model.xlsx" download>Excel model (KCPS_Impact_Model.xlsx)</a>: every input with its source, all calculations as formulas, built-in checks, and a Dashboard sheet with sliders.</li>
     <li>This page runs the same formulas as the Excel model; an automated test checks that both give identical results for the sourced values.</li>
     <li>KCPS tax diverted per year = new assessed value captured × KCPS levy ÷ 100.</li>
-    <li>Students = households or units × public school students per unit. Net yearly cost = students attending KCPS × (cost per student − state aid − Prop C) + payments to charters.</li>
+    <li>Students = apartments × public school students per apartment. Net new students = students × share new to the district. Net yearly cost = net new students attending KCPS × (cost per student − state aid − Prop C) + payments to charters.</li>
   </ul>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
