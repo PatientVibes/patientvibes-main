@@ -102,13 +102,13 @@
   },
   {
    "id": "deal_term_years",
-   "label": "Years of capture (30-year completion and debt-retirement limit per project ordinance, RSMo 99.942)",
-   "value": 30.0,
+   "label": "Years of PILOT (property-tax) capture per development project",
+   "value": 25.0,
    "unit": "years",
-   "type": "Plan",
-   "source": "MODESA Plan pp.20-22",
-   "accessed": "2026-12-11",
-   "method": ""
+   "type": "Public data",
+   "source": "https://revisor.mo.gov/main/OneSection.aspx?section=99.957 (RSMo 99.957.3: PILOTs 'in each of the twenty-five calendar years following the adoption' of the project ordinance; EATs 25, up to 30 at the City's option, 99.957.4); EDCKC MODESA 2.0 General Overview slide 9 ('25 years only'); plan p.11 (PILOT definition)",
+   "accessed": "2026-12-12",
+   "method": "Statute sets 25 calendar years for PILOTs with no extension; the plan's 30-year period (pp.20-22) governs EATs, completion and debt retirement, not property-tax capture. Each project's 25 years start at its own approving ordinance."
   },
   {
    "id": "ramp_years",

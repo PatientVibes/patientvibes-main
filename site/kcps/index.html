@@ -69,6 +69,8 @@
   .maplegend { background:#fff; padding:6px 8px; border-radius:6px; font-size:12px; line-height:1.6; box-shadow:0 1px 4px rgba(0,0,0,.3); }
   .maplegend i { display:inline-block; width:14px; height:10px; margin-right:6px; vertical-align:middle; border:1px solid #6b4a2b; }
   .maplegend i.ln { height:0; border:0; border-top:3px solid; margin-left:4px; }
+  .arealabel { background:rgba(255,255,255,.85); border:1px solid #888; color:#333; font-size:11px; padding:1px 4px; box-shadow:none; }
+  .arealabel::before { display:none; }
   @media (max-width:760px) { #kcpsmap { height:380px; } }
   ul.tight { margin:6px 0; padding-left:20px; } ul.tight li { margin:4px 0; }
   @media (max-width:760px) {
@@ -96,8 +98,8 @@
   <p class="muted">The property-tax figures are a ceiling. The plan expects Port KC to own some buildings, its revenue projections (Exhibit 6-A) include no property-tax payments, and nearby One Light and Two Light have had $0 taxable value every year on record under tax abatements.</p>
 
   <h2 data-tip="map">Where it is</h2>
-  <p class="muted">Both sub-areas lie entirely inside the KCPS district (Kansas City 33). Tap a parcel for its assessed values. The 302 parcels shown add up to $28.3 million of assessed value in the plan's own 2026 figures, the base used in the "upper case" below.</p>
-  <div class="tools"><button id="mapDowntown">Downtown</button><button id="mapKcps">Whole KCPS district</button></div>
+  <p class="muted">Both sub-areas lie entirely inside the KCPS district (Kansas City 33). Tap a parcel for its assessed values. The 302 parcels shown add up to $28.3 million of assessed value in the plan's own 2026 figures, the base used in the "upper case" below. The Sports District is one of four MODESA 2.0 areas before Council this month. "All four MODESA 2.0 areas" adds Downtown East, the expanded Power &amp; Light area and the original 2004 core, drawn from the ordinances' street descriptions.</p>
+  <div class="tools"><button id="mapDowntown">Downtown</button><button id="mapOthers">All four MODESA 2.0 areas</button><button id="mapKcps">Whole KCPS district</button></div>
   <div id="kcpsmap"></div>
 
   <h2>Try it</h2>

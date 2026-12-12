@@ -56,3 +56,11 @@ test('map parcels add up to the model\'s traced-parcel base value', () => {
   assert.ok(close(sum, fixture.county_base_av), `map ${sum} vs model ${fixture.county_base_av}`);
   assert.ok(parcels.every((f) => !('owner' in f.properties)), 'owner names must stay off the public map');
 });
+
+test('other MODESA 2.0 areas come from the ordinances and match their stated size', () => {
+  const fs = load('../site/kcps/map/other_areas.geojson').features;
+  assert.deepEqual(fs.map((f) => f.properties.ordinance), ['261055', '261053', 'CS 040722']);
+  assert.ok(fs.every((f) => f.properties.source && f.properties.action), 'each area names its source and the Council action');
+  const east = fs[0].properties;
+  assert.ok(Math.abs(east.acres_gis - east.acres_stated) / east.acres_stated < 0.05, `Downtown East ${east.acres_gis} vs ${east.acres_stated} acres`);
+});

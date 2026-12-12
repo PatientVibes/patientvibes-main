@@ -140,14 +140,17 @@
   {
    "id": "deal_term_years",
    "group": "Property tax",
-   "label": "Years of capture (30-year completion and debt-retirement limit per project ordinance, RSMo 99.942)",
-   "value": 30.0,
+   "label": "Years of property-tax capture per development project",
+   "value": 25.0,
    "unit": "years",
-   "kind": "Plan",
-   "link": null,
-   "citation": "MODESA Plan pp.20-22",
-   "method": "",
-   "why": "The longest a project can capture taxes under its ordinance (plan pp.20-22; RSMo 99.942)."
+   "kind": "Public data",
+   "link": {
+    "text": "RSMo 99.957",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=99.957"
+   },
+   "citation": "RSMo 99.957.3 (as amended 2026); EDCKC MODESA 2.0 overview, slide 9",
+   "method": "The statute sets twenty-five calendar years of PILOT capture from each project's approving ordinance, with no extension. The plan's 30-year period covers sales-tax capture (which the City may extend to 30), construction and debt, not property tax.",
+   "why": "State law fixes property-tax capture at 25 years per project (RSMo 99.957.3). Each project's 25 years start when Council approves that project; on Dec 17 only Project A1 is up."
   },
   {
    "id": "ramp_years",
