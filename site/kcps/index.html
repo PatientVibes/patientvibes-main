@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Draft: remove the next line when the group approves publishing. -->
+<meta name="robots" content="noindex, nofollow">
+<title>The Downtown Sports District plan and public schools in the KCPS boundary</title>
+<style>
+  :root { --ink:#1b2a33; --muted:#5b6b75; --line:#d6dde2; --accent:#0b6e8a; --soft:#eef2f4; --neg:#b4493a; --pos:#c98a1b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); line-height:1.5; background:#fff; }
+  main { max-width:980px; margin:0 auto; padding:16px 16px 60px; }
+  h1 { font-size:24px; line-height:1.25; margin:8px 0 6px; }
+  h2 { font-size:19px; margin:34px 0 8px; padding-top:10px; border-top:1px solid var(--line); }
+  h3 { font-size:15px; margin:20px 0 6px; }
+  p { margin:8px 0; } .muted, small { color:var(--muted); }
+  a { color:var(--accent); }
+  .draft { background:#fff4d6; border:1px solid #f0d58a; border-radius:8px; padding:8px 12px; font-size:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin:14px 0; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .card .k { font-size:13px; color:var(--muted); }
+  .card .v { font-size:19px; font-weight:650; margin-top:4px; }
+  .card .v small { font-size:13px; font-weight:400; }
+  #changedNote { background:#e7f3f7; border-radius:8px; padding:6px 10px; font-size:14px; }
+  #problems { background:#fbe9e7; color:#8a2b1d; border-radius:8px; padding:8px 12px; font-size:14px; }
+  .tools { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  button { font:inherit; font-size:14px; padding:7px 12px; border:1px solid var(--line); border-radius:8px; background:var(--soft); color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .play { display:grid; grid-template-columns:minmax(240px,1fr) minmax(300px,1.6fr); gap:20px; align-items:start; }
+  .slider { display:block; margin:0 0 12px; font-size:14px; }
+  .slider span { display:flex; justify-content:space-between; gap:8px; }
+  .slider b { white-space:nowrap; }
+  .slider input { width:100%; accent-color:var(--accent); }
+  .wf h3 { margin-top:0; }
+  svg { width:100%; height:auto; font-size:13px; }
+  .wl { fill:var(--ink); } .wv { fill:var(--muted); }
+  rect.tot { fill:var(--accent); } rect.neg { fill:var(--neg); } rect.pos { fill:var(--pos); }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; min-width:620px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:right; vertical-align:top; }
+  th:first-child { text-align:left; font-weight:500; } thead th { font-weight:600; font-size:13px; color:var(--muted); text-align:right; }
+  thead th:first-child { text-align:left; } th small { display:block; font-size:12px; }
+  .rows { border-top:1px solid var(--line); }
+  .arow { display:grid; grid-template-columns:1.3fr auto; gap:4px 14px; padding:10px 6px; border-bottom:1px solid var(--line); font-size:14px; }
+  .arow.changed { background:#e7f3f7; }
+  .alabel { font-weight:500; }
+  .aval { display:flex; align-items:center; gap:6px; justify-self:end; }
+  .aval input { width:150px; padding:6px 8px; font:inherit; border:1px solid var(--line); border-radius:6px; text-align:right; }
+  .unit { color:var(--muted); font-size:12px; min-width:60px; }
+  .reset { padding:3px 8px; font-size:12px; visibility:hidden; }
+  .arow.changed .reset { visibility:visible; }
+  .asrc, .alts { grid-column:1 / -1; font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; gap:4px 12px; }
+  .alts button { padding:2px 8px; font-size:12px; }
+  .tag { font-style:normal; font-weight:500; font-size:11px; border-radius:4px; padding:1px 6px; margin-left:6px; background:var(--soft); color:var(--muted); white-space:nowrap; }
+  .tag.plan { background:#e3eef9; color:#1d4f7a; } .tag.publicdata { background:#e5f3e8; color:#24643a; } .tag.ourestimate { background:#fbeedd; color:#7a4a12; }
+  ul.tight { margin:6px 0; padding-left:20px; } ul.tight li { margin:4px 0; }
+  @media (max-width:760px) {
+    .play { grid-template-columns:1fr; }
+    .arow { grid-template-columns:1fr; } .aval { justify-self:start; }
+    h1 { font-size:21px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="draft"><b>Draft for review.</b> Independent analysis from public documents, not produced by the City, KCPS or the developer.</p>
+  <h1>The Downtown Sports District plan and public schools in the KCPS boundary</h1>
+  <p class="muted">Every number on this page is calculated live from the assumptions at the bottom. Change any of them and everything updates. Assumptions last updated <span id="updated"></span>.</p>
+  <p id="changedNote" hidden>You are viewing changed assumptions (highlighted below). <button id="resetAll2" onclick="document.getElementById('resetAll').click()">Back to sourced values</button></p>
+  <p id="problems" hidden></p>
+
+  <div class="cards">
+    <div class="card"><div class="k">KCPS property tax sent to the project fund at full build-out, if the buildings are fully taxable</div><div class="v" id="hl-prop"></div></div>
+    <div class="card"><div class="k">Over the deal (<span id="hl-term"></span>), in today's dollars</div><div class="v" id="hl-life"></div></div>
+    <div class="card"><div class="k">Present value at the plan's discount rate</div><div class="v" id="hl-npv"></div></div>
+    <div class="card"><div class="k">Net cost of new students to KCPS (published and low rates)</div><div class="v" id="hl-stu"></div></div>
+    <div class="card"><div class="k">If households are the four-person size the developer's consultant used</div><div class="v" id="hl-4p"></div></div>
+  </div>
+  <p class="muted">The property-tax figures are a ceiling. The plan expects Port KC to own some buildings, its revenue projections (Exhibit 6-A) include no property-tax payments, and nearby One Light and Two Light have had $0 taxable value every year on record under tax abatements.</p>
+
+  <h2>Try it</h2>
+  <p class="muted">The sliders change the same assumptions listed at the bottom. The first chart shows KCPS's property tax on Sub-Area A at full build-out. The second shows the yearly cost of students from the plan's apartments.</p>
+  <div class="play">
+    <div id="sliders"></div>
+    <div class="wf">
+      <h3>KCPS property tax, per year</h3><div id="wfProp"></div>
+      <h3>New students, per year</h3><div id="wfStu"></div>
+    </div>
+  </div>
+
+  <h2>KCPS property tax sent to the project fund</h2>
+  <p>If the development would happen anyway, KCPS's share of the diverted tax is revenue it would otherwise have received. Missouri's school funding formula fixes each district's local share at an earlier year's level (RSMo 163.011), so new property value does not reduce state aid.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Scenario</th><th>New assessed value captured</th><th>KCPS per year</th><th>All districts per year</th><th>KCPS over the deal</th><th>Present value</th></tr></thead>
+    <tbody id="propTable"></tbody></table></div>
+  <p class="muted">Totals over the deal assume value rises in a straight line to full build-out, then holds for the rest of the term at 2025 tax rates (equal to <span id="lifeYears"></span> full years). The upper case applies only if the plan's full value was estimated on its own; if it was built as the plan's base plus new value, a lower base would not add to it.</p>
+
+  <h2>New students from the new housing</h2>
+  <p>If the development happens only because of the deal, KCPS loses no revenue it has today, but students who move in arrive with no new residential property tax behind them for the length of the deal.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Scenario</th><th>Public school students</th><th>Attending KCPS</th><th>Attending charters</th><th>Net yearly cost to KCPS</th></tr></thead>
+    <tbody id="stuTable"></tbody></table></div>
+  <p class="muted">Net cost per added KCPS student: <b id="netPer"></b> (spending not paid by federal funds, minus state aid and Prop C). These are averages; a few dozen students spread across schools cost less. The four-person row follows the developer's consultant, who valued the 1,250 households' spending at four-person household incomes (Ex. 19-A, p.213).</p>
+
+  <h2>Assumptions</h2>
+  <p class="muted">Each value links to where it came from. Type a different number to test another assumption; changed rows are highlighted. Tags show whether a value comes from the plan, from public data, or is our estimate. Plan page numbers are PDF pages of the Downtown Sports District MODESA Plan, FINAL, 12-7-2026.</p>
+  <div class="tools">
+    <button class="primary" id="copyLink">Copy a link to these assumptions</button>
+    <button id="resetAll">Reset all to sourced values</button>
+  </div>
+  <div id="assumptions"></div>
+
+  <h2>Downloads and method</h2>
+  <ul class="tight">
+    <li><a href="KCPS_Impact_Model.xlsx" download>Excel model (KCPS_Impact_Model.xlsx)</a>: every input with its source, all calculations as formulas, built-in checks, and a Dashboard sheet with sliders.</li>
+    <li>This page runs the same formulas as the Excel model; an automated test checks that both give identical results for the sourced values.</li>
+    <li>KCPS tax diverted per year = new assessed value captured × KCPS levy ÷ 100.</li>
+    <li>Students = households or units × public school students per unit. Net yearly cost = students attending KCPS × (cost per student − state aid − Prop C) + payments to charters.</li>
+  </ul>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
