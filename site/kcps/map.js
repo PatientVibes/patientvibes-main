@@ -5,8 +5,8 @@ const get = (f) => fetch(`map/${f}`).then((r) => r.json());
 const money = (v) => (v == null ? '—' : `$${Math.round(v).toLocaleString('en-US')}`);
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const [districts, subA, subB, areas, parcels, precedent] = await Promise.all(
-  ['districts.geojson', 'subarea_a.geojson', 'subarea_b.geojson', 'project_areas.geojson', 'parcels_a.geojson', 'precedent.geojson'].map(get));
+const [districts, subA, subB, areas, parcels] = await Promise.all(
+  ['districts.geojson', 'subarea_a.geojson', 'subarea_b.geojson', 'project_areas.geojson', 'parcels_a.geojson'].map(get));
 
 const map = L.map('kcpsmap', { scrollWheelZoom: false });
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -45,20 +45,13 @@ const subALayer = L.geoJSON(subA, { style: { color: '#b4493a', weight: 3, fillCo
 const subBLayer = L.geoJSON(subB, { style: { color: '#6a4c93', weight: 3, fillColor: '#6a4c93', fillOpacity: 0.1 } })
   .bindTooltip('Sub-Area B: Crown Center (no development program yet)', { sticky: true });
 
-const precedentLayer = L.geoJSON(precedent, {
-  pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 8, color: '#1b2a33', weight: 2, fillColor: '#ffd23f', fillOpacity: 1 }),
-  onEachFeature: (f, l) => l.bindPopup(`<b>${esc(f.properties.name)}</b> (apartment tower)<br>Market value 2024: ${money(f.properties.market2024)}
-    <br>Taxable value 2020–2024: <b>$0</b> every year<br><span class="muted">Chapter 353 abatement and TIF (Jackson County parcel records)</span>`),
-});
-
-for (const l of [subALayer, subBLayer, parcelLayer, areaLayer, precedentLayer]) l.addTo(map);
+for (const l of [subALayer, subBLayer, parcelLayer, areaLayer]) l.addTo(map);
 L.control.layers(null, {
   'KCPS and neighboring districts': districtLayer,
   'Sub-Area A outline': subALayer,
   'Project areas A1–A14': areaLayer,
   'Sub-Area A parcels (2026 value)': parcelLayer,
   'Sub-Area B outline': subBLayer,
-  'One Light and Two Light': precedentLayer,
 }, { collapsed: true }).addTo(map);
 
 const legend = L.control({ position: 'bottomright' });
@@ -67,12 +60,12 @@ legend.onAdd = () => {
   const lab = ['under $10,000', '$10,000–50,000', '$50,000–250,000', '$250,000–1 million', '$1 million+'];
   d.innerHTML = `<b>Parcel assessed value, 2026</b><br>${SHADES.map((c, i) => `<i style="background:${c}"></i>${lab[i]}`).join('<br>')}
     <br><i class="ln" style="border-color:#b4493a"></i>Sub-Area A <i class="ln" style="border-color:#6a4c93"></i>Sub-Area B
-    <br><i class="ln" style="border-color:#0b6e8a"></i>KCPS boundary <i class="dot"></i>abated towers`;
+    <br><i class="ln" style="border-color:#0b6e8a"></i>KCPS boundary`;
   return d;
 };
 legend.addTo(map);
 
-const downtown = L.featureGroup([subALayer, subBLayer, precedentLayer]).getBounds().pad(0.08);
+const downtown = L.featureGroup([subALayer, subBLayer]).getBounds().pad(0.08);
 map.fitBounds(downtown);
 document.getElementById('mapDowntown').addEventListener('click', () => map.fitBounds(downtown));
 document.getElementById('mapKcps').addEventListener('click', () => {

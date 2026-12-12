@@ -90,7 +90,7 @@ An interactive version of the KCPS impact model for the Downtown Sports District
 | `site/kcps/model.js` | The calculation, a line-for-line port of the Excel model's reference calculation. |
 | `site/kcps/app.js`, `index.html` | The page. |
 | `site/kcps/KCPS_Impact_Model.xlsx` | The Excel model, offered as a download. |
-| `site/kcps/map.js`, `site/kcps/map/*.geojson` | The "Where it is" map. Layers exported from the analysis QGIS project (`MODESA_Downtown_Sports_District.qgz`): Sub-Area A/B outlines and project areas A1-A14 (traced from plan Ex. 2.2-A, approx. ±25 m), the 302 Sub-Area A parcels with assessed values (owner names removed), One Light / Two Light, and KCPS plus neighboring districts from `site/data/districts.geojson`. |
+| `site/kcps/map.js`, `site/kcps/map/*.geojson` | The "Where it is" map. Layers exported from the analysis QGIS project (`MODESA_Downtown_Sports_District.qgz`): Sub-Area A/B outlines and project areas A1-A14 (traced from plan Ex. 2.2-A, approx. ±25 m), the 302 Sub-Area A parcels with assessed values (owner names removed), and KCPS plus neighboring districts from `site/data/districts.geojson`. |
 | `tests/kcps/` | The workbook's inputs and its own results, used by `npm test`. |
 
 **Trying a different assumption without editing anything:** type a new value in the Assumptions list (or pick a "Try:" option), then *Copy a link to these assumptions*. The link carries only the changed values, e.g. `/kcps/?sgr_published=0.05`.
