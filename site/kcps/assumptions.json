@@ -5,32 +5,32 @@
   {
    "id": "kcps_levy",
    "group": "Property tax",
-   "label": "KCPS levy (2025, TCA 001)",
-   "value": 5.4699,
+   "label": "KCPS levy (2026, TCA 001)",
+   "value": 5.5699,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "KCPS's 2025 tax rate for downtown Kansas City (Jackson County tax code area 001), the latest published. It is the largest single rate on the bill."
+   "why": "KCPS's 2026 tax rate for downtown Kansas City (Jackson County tax code area 001), the latest published. It was $5.4699 in 2025. It is the largest single rate on the bill."
   },
   {
    "id": "capturable_levy",
    "group": "Property tax",
    "label": "Levies captured as PILOTs (total minus blind pension)",
-   "value": 8.3582,
+   "value": 8.5379,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
    "citation": "plan p.11 (PILOT definition excludes blind pension and commercial surcharge",
-   "method": "8.3882 total minus 0.0300 blind pension",
-   "why": "The plan's PILOT definition captures every taxing district's rate except the blind pension levy and the commercial surcharge (plan p.11), so we take the 2025 total ($8.3882) minus the blind pension ($0.0300)."
+   "method": "8.5679 total minus 0.0300 blind pension",
+   "why": "The plan's PILOT definition captures every taxing district's rate except the blind pension levy and the commercial surcharge (plan p.11), so we take the 2026 total ($8.5679) minus the blind pension ($0.0300)."
   },
   {
    "id": "plan_base_av",
@@ -47,14 +47,14 @@
   {
    "id": "county_base_av",
    "group": "Property tax",
-   "label": "Base assessed value from the plan's own Blight Study, 302 traced Sub-Area A parcels (2026)",
+   "label": "Base assessed value we calculated from the plan's own Blight Study, 302 traced Sub-Area A parcels (2026)",
    "value": 28313324.0,
    "unit": "$",
-   "kind": "Plan",
+   "kind": "Our estimate",
    "link": null,
    "citation": "MODESA Plan Ex.11-A Blight Study, Property Valuation & Taxes, pp.159-175 (2026 assessed values), summed for the 302 parcels inside traced Sub-Area A; see ref-base-value-check.md",
-   "method": "",
-   "why": "The plan's own Blight Study lists 2026 assessed values for each parcel. We added them up for the 302 parcels we traced inside Sub-Area A's mapped boundary. County 2024 records give about $14.3 million for the same parcels; we use the plan's higher, more recent figure, which diverts less."
+   "method": "Our calculation from plan data: sum of the Blight Study's 2026 assessed values (Ex.11-A pp.160-175) for the 302 parcels at least half inside our traced Sub-Area A boundary. Re-read from the PDF on 2026-12-12: 0 of ~5,900 cells differ. Threshold sensitivity: 291-312 parcels give $26.7M-$29.3M.",
+   "why": "Our calculation from the plan's own data: the Blight Study's 2026 assessed values, added up for the 302 parcels we traced inside Sub-Area A's mapped boundary. Changing which edge parcels count moves it only between $26.7 million and $29.3 million, far below the plan's $112.6 million."
   },
   {
    "id": "plan_full_av",
@@ -174,7 +174,19 @@
    "link": null,
    "citation": "MODESA Plan Ex.6-A p.52 ('NPV (at 7.50% Disc Rate)')",
    "method": "",
-   "why": "The rate the plan itself uses for present values (Ex. 6-A p.52), so our present values compare directly with the plan's."
+   "why": "The rate the plan itself uses for present values (Ex. 6-A p.52). Our amounts are in today's dollars, so we remove the plan's 3% escalation and discount at the matching real rate, about 4.4%."
+  },
+  {
+   "id": "escalation_rate",
+   "group": "Property tax",
+   "label": "Annual escalation in the plan's own revenue projections",
+   "value": 0.03,
+   "unit": "share",
+   "kind": "Plan",
+   "link": null,
+   "citation": "MODESA Plan Ex.6-A p.52 ('Projections assume a 3.00% annual escalation')",
+   "method": "Used to turn the plan's 7.5% discount rate into a real rate for amounts kept in today's dollars: 1.075/1.03 - 1 = 4.37%.",
+   "why": "The plan's revenue projections grow 3% a year (Ex. 6-A p.52). We keep amounts in today's dollars, so the present values use the plan's 7.5% with that 3% taken out."
   },
   {
    "id": "dev_households",
@@ -186,7 +198,7 @@
    "link": null,
    "citation": "MODESA Plan Ex.19-A p.213",
    "method": "",
-   "why": "The developer's economic study counts 1,250 new households living in the project's apartments (Ex. 19-A p.213)."
+   "why": "The developer's economic study counts 1,250 new households (Ex. 19-A p.213). It matches 429 apartments under construction plus 821 inferred future apartments. Used in the stress test and as a check."
   },
   {
    "id": "dev_household_size",
@@ -198,7 +210,34 @@
    "link": null,
    "citation": "MODESA Plan Ex.19-A p.213",
    "method": "",
-   "why": "The developer's consultant assumed four-person households to estimate spending (Ex. 19-A p.213). Used only for the four-person upper bound."
+   "why": "The developer's consultant used four-person household incomes to estimate spending (Ex. 19-A p.213). Income at that level does not mean four people live there, so this feeds only the stress test."
+  },
+  {
+   "id": "committed_units",
+   "group": "Students",
+   "label": "Apartments under construction since March 2025 (first phase)",
+   "value": 429,
+   "unit": "units",
+   "kind": "Public data",
+   "link": {
+    "text": "Developer announcement, March 2025",
+    "url": "https://currentlanding.com/kansas-city-current-breaks-ground-on-riverfront-mixed-use-district/"
+   },
+   "citation": "Plan p.14: Project A1 includes existing multifamily uses",
+   "method": "Developer announcement: groundbreaking on a $200 million phase with 429 multifamily homes and 48,000 sq ft of retail. Plan p.14: Project A1 includes existing multifamily uses.",
+   "why": "The developer broke ground on a first phase with 429 apartments in March 2025, before this plan was proposed."
+  },
+  {
+   "id": "future_units",
+   "group": "Students",
+   "label": "Inferred future apartments (later phase)",
+   "value": 821,
+   "unit": "units",
+   "kind": "Our estimate",
+   "link": null,
+   "citation": "MODESA Plan Ex.19-A p.215 and p.217 (multifamily construction cost by phase)",
+   "method": "Phase I apartment cost $122,157,750 / 429 = $284,750 per apartment exactly; Phase III apartment cost $233,779,750 / $284,750 = 821 exactly; 429 + 821 = 1,250, the households in Ex.19-A p.213. Inference pending confirmation by the developer.",
+   "why": "The plan prices the first phase's apartments at exactly $284,750 each (429 apartments). The later phase's apartment cost divides by that figure to exactly 821. Together they make the 1,250 households in the developer's study. An inference until the developer confirms it."
   },
   {
    "id": "child_share_4p",
@@ -213,13 +252,13 @@
    },
    "citation": "",
    "method": "ACS 2020-2024 5-year PUMS (Missouri person and housing files), households with NP=4, person-weighted (PWGTP): persons age 5-17 / all persons. Jackson County PUMAs 01101-01105 = 0.297; Missouri statewide = 0.289. Rounded to 0.30. Script: research/pums_calc.py.",
-   "why": "From Census microdata for Jackson County: about 30% of people in four-person households are ages 5 to 17 (29.7%; statewide 28.9%)."
+   "why": "From Census microdata for Jackson County: about 30% of people in four-person households are ages 5 to 17 (29.7%; statewide 28.9%). Used only in the stress test."
   },
   {
    "id": "public_share",
    "group": "Students",
-   "label": "Share of school-age children (5-17) living in the KCPS boundary enrolled in public school (incl. charter)",
-   "value": 0.85,
+   "label": "Share of all school-age children (5-17) in the KCPS boundary enrolled in public school (incl. charter)",
+   "value": 0.8,
    "unit": "share",
    "kind": "Public data",
    "link": {
@@ -227,25 +266,13 @@
     "url": "https://censusreporter.org/data/table/?table=B14003&geo_ids=97000US2916400"
    },
    "citation": "",
-   "method": "ACS 2020-2024 5-year, table B14003, Kansas City 33 School District (geo 97000US2916400): enrolled in public school age 5-17 = 25,139 (+/-1,280); private = 4,490 (+/-528). 25,139/(25,139+4,490) = 0.848. ACS counts charter as public. Excluding the 1,824 not enrolled gives 0.80 of all 5-17 year-olds. ACS 2024 1-year gives 0.850.",
-   "why": "Census table B14003 for the KCPS district: 25,139 of 29,629 enrolled children ages 5-17 attend public school (85%). The Census counts charter schools as public."
-  },
-  {
-   "id": "plan_units",
-   "group": "Students",
-   "label": "Residential units stated in plan",
-   "value": 500.0,
-   "unit": "units",
-   "kind": "Plan",
-   "link": null,
-   "citation": "MODESA Plan p.4 ('over 500 residential units')",
-   "method": "",
-   "why": "The plan says \"over 500 residential units\" (p.4). We use 500, the plan's own figure."
+   "method": "ACS 2020-2024 5-year, table B14003, Kansas City 33 School District (geo 97000US2916400): public school age 5-17 = 25,139; private = 4,490; not enrolled = 1,824. 25,139/31,453 = 0.80. All school-age children is the right denominator when converting residents to students. Excluding the not-enrolled gives 0.85; ACS 2024 1-year gives 0.82 of enrolled.",
+   "why": "Census table B14003 for the KCPS district: 25,139 of 31,453 children ages 5-17 attend public school (80%), counting those not enrolled anywhere. The Census counts charter schools as public. Used only in the stress test."
   },
   {
    "id": "sgr_published",
    "group": "Students",
-   "label": "Public school students (K-12) per multifamily high-rise unit, published planning-agency rate",
+   "label": "Public school students per apartment, high case (Montgomery County, Maryland high-rise rate)",
    "value": 0.076,
    "unit": "students per unit",
    "kind": "Public data",
@@ -255,24 +282,22 @@
    },
    "citation": "",
    "method": "Montgomery County (MD) Planning, official FY2026-2027 student generation rates, Infill impact areas, Multifamily High-rise (5+ stories, built 1990+), K-12 = 0.076 (ES 0.039, MS 0.016, HS 0.020). Counts actual MCPS enrollees per unit; covers all tenures and bedroom sizes. Not Midwest; no KC or Midwest published rate was found. KC cross-check from ACS 2020-2024 PUMS (our tabulation): 0.03-0.04 for new market-rate rentals with a 70% studio/1BR, 30% 2BR mix, so 0.076 is conservative (high) for KC.",
-   "alternatives": [
-    {
-     "label": "Montgomery County, MD high-rise rate",
-     "value": 0.076,
-     "url": "https://montgomeryplanning.org/wp-content/uploads/2025/09/SGR_FY26-27_Official_Table.pdf"
-    },
-    {
-     "label": "Our Census estimate for new KC-area rentals",
-     "value": 0.01,
-     "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/"
-    },
-    {
-     "label": "Power & Light towers, 2020 Census (rough)",
-     "value": 0.02,
-     "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Missouri/"
-    }
-   ],
-   "why": "No Kansas City or Midwest rate is published. Montgomery County, Maryland publishes official rates from actual enrollment; we use its rate for high-rise apartments (5+ stories) built since 1990. Our own Census check for new Kansas City market-rate rentals gives 0.03-0.04, so 0.076 is on the high side for Kansas City. A real-world check: in 2020, One Light, Two Light and the Power & Light Building apartments had 32 residents under 18 in 934 homes (0.034 per home, all ages); counting only school-age children in public school gives roughly 0.02."
+   "why": "High case. No Kansas City rate is published, so we use Montgomery County, Maryland's official rate for new high-rise apartments. A Maryland suburb likely has more families than downtown Kansas City."
+  },
+  {
+   "id": "sgr_local",
+   "group": "Students",
+   "label": "Public school students per apartment, central case (downtown towers)",
+   "value": 0.02,
+   "unit": "students per unit",
+   "kind": "Our estimate",
+   "link": {
+    "text": "2020 Census redistricting data",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Missouri/"
+   },
+   "citation": "",
+   "method": "2020 Census blocks holding One Light, Two Light and the Power & Light Building apartments: 32 residents under 18 in 934 homes (0.034 per home). About 70% of under-18s are 5-17 and 80% of those attend public school: 0.034 x 0.7 x 0.8 = 0.019, rounded to 0.02. Residents, not enrolled students; block counts carry Census privacy noise.",
+   "why": "Central case, from downtown Kansas City itself: the 2020 Census blocks holding One Light, Two Light and the Power & Light Building apartments had 32 children in 934 homes. Counting only school-age children in public school gives about 0.02 per apartment. Census figures, not enrollment records."
   },
   {
    "id": "sgr_low",
@@ -287,7 +312,7 @@
    },
    "citation": "https://censusreporter.org/data/table/?table=B14003,B25003&geo_ids=86000US64105",
    "method": "ACS 2020-2024 5-year PUMS, Jackson County MO PUMAs 01101-01105: renter-occupied units in buildings of 20+ units built 2000 or later; persons attending public school K-12 (SCH=2, SCHG 02-14) per unit, weighted = 0.010 (370 sample units, so small-sample). Corroborated by ACS 2020-2024 5-yr ZCTA 64105 (River Market/CBD, adjacent to Sub-Area A): 32 (+/-52) public-school children age 5-17 / 4,632 occupied units = 0.007. Rounded to 0.01.",
-   "why": "Our Census tabulation: rental units in buildings of 20+ units built since 2000 in Jackson County average 0.010 public school students per unit (small sample). The downtown ZIP code next to Sub-Area A (64105) shows 0.007."
+   "why": "Low case. Our Census tabulation: rental buildings of 20+ units built since 2000 in Jackson County average about 0.01 public school students per unit."
   },
   {
    "id": "charter_share",
@@ -305,9 +330,21 @@
    "why": "In 2025-26, 13,375 of the 28,474 public school students in the KCPS boundary attended charter schools (47.0%), per the Missouri Charter Public School Association's February 2026 report."
   },
   {
+   "id": "net_new_share",
+   "group": "Students",
+   "label": "Share of those students who are new to the district",
+   "value": 1.0,
+   "unit": "share",
+   "kind": "Our estimate",
+   "link": null,
+   "citation": "Conservative assumption",
+   "method": "100% assumes every student living in the new apartments is new to the KCPS boundary. Students moving from elsewhere in the district add no district-wide enrollment, so the true share is lower.",
+   "why": "Starts at 100%, the conservative case where every student in the new apartments is new to KCPS. A child who moves from elsewhere in the district adds no district-wide enrollment, so the true share is lower."
+  },
+  {
    "id": "cost_per_student",
    "group": "KCPS cost per student",
-   "label": "KCPS spending per student not paid by federal funds (FY2023-24)",
+   "label": "KCPS average spending per student not paid by federal funds (FY2023-24): an average-cost proxy",
    "value": 13130.0,
    "unit": "USD per student per year",
    "kind": "Our estimate",
@@ -316,8 +353,8 @@
     "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/"
    },
    "citation": "Census FY2024 school finance: PPCSTOT $19,265; federal revenue $90.149M / 14,694 students = $6,135",
-   "method": "Census current spending per student $19,265 minus federal revenue per student $6,135 (incl. ESSER). A new market-rate student brings no federal aid and does not draw federally funded (poverty, disability, ESSER) spending. Average, not marginal: the added cost of a few students spread across schools is lower.",
-   "why": "Census FY2024 spending per KCPS student ($19,265) minus federal money per student ($6,135). A new market-rate student brings no federal aid and doesn't draw federally funded programs. This is an average; a few students spread across schools cost less."
+   "method": "Census current spending per student $19,265 minus federal revenue per student $6,135. Average-cost proxy, not a measured marginal cost: a few dozen students spread across schools with room may cost much less; a cluster that needs a new classroom or bus route may cost more. FY2024 federal revenue includes pandemic relief (ESSER), which is ending, so the non-federal share of future spending may be higher. Which schools would serve Current Landing, and their spare capacity, is information KCPS can supply.",
+   "why": "An average-cost proxy: Census FY2024 spending per KCPS student ($19,265) minus federal money per student ($6,135). The true added cost depends on which schools the students attend and whether they have room, which KCPS can say."
   },
   {
    "id": "state_aid_per_student",
@@ -368,91 +405,91 @@
    "id": "levy_city",
    "group": "Levy detail (reference only)",
    "label": "City of Kansas City levy",
-   "value": 1.5073,
+   "value": 1.5485,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
   },
   {
    "id": "levy_hnd",
    "group": "Levy detail (reference only)",
    "label": "Handicapped workshop levy",
-   "value": 0.0728,
+   "value": 0.0765,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
   },
   {
    "id": "levy_jrcolg",
    "group": "Levy detail (reference only)",
    "label": "Metropolitan Community College levy",
-   "value": 0.1767,
+   "value": 0.1822,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
   },
   {
    "id": "levy_library",
    "group": "Levy detail (reference only)",
    "label": "KC Public Library levy",
-   "value": 0.479,
+   "value": 0.502,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
   },
   {
    "id": "levy_mental",
    "group": "Levy detail (reference only)",
    "label": "Mental health levy",
-   "value": 0.0969,
+   "value": 0.1018,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
   },
   {
    "id": "levy_county",
    "group": "Levy detail (reference only)",
    "label": "Jackson County levy",
-   "value": 0.5556,
+   "value": 0.507,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
   },
   {
    "id": "levy_blind",
@@ -462,27 +499,42 @@
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+  },
+  {
+   "id": "levy_srsvc",
+   "group": "Levy detail (reference only)",
+   "label": "Senior services fund levy (2026, TCA 001)",
+   "value": 0.05,
+   "unit": "$/100 AV",
+   "kind": "Public data",
+   "link": {
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
+   },
+   "citation": "TCA 001, 2026 levy",
+   "method": "New in 2026.",
+   "why": "New senior services fund levy on the 2026 schedule."
   },
   {
    "id": "levy_total",
    "group": "Levy detail (reference only)",
    "label": "Total levy, TCA 001 (excl. commercial surcharge)",
-   "value": 8.3882,
+   "value": 8.5679,
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
   },
   {
    "id": "levy_surcharge",
@@ -492,12 +544,12 @@
    "unit": "$/100 AV",
    "kind": "Public data",
    "link": {
-    "text": "Jackson County 2025 levy sheet",
-    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2025-rp-levy-sheet.pdf"
+    "text": "Jackson County 2026 levy sheet",
+    "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/collections/2026-rp-levy-sheet.pdf"
    },
-   "citation": "TCA 001, 2025 levy",
+   "citation": "TCA 001, 2026 levy",
    "method": "",
-   "why": "The 2025 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
+   "why": "The 2026 rate for downtown Kansas City (Jackson County tax code area 001), the latest year published."
   }
  ]
 }

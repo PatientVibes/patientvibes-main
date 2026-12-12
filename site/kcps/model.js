@@ -2,9 +2,9 @@
 // workbook project. tests/kcps.test.mjs checks it against the Excel workbook's own results.
 
 export const REVENUE = ['R1', 'R2', 'R3'];
-export const STUDENT = ['S1', 'S2a', 'S2b', 'S3'];
-const SHARES = ['discount_rate', 'res_value_share', 'exempt_share', 'child_share_4p', 'public_share',
-  'charter_share', 'res_assess_ratio', 'comm_assess_ratio'];
+export const STUDENT = ['LO', 'MID', 'HI', 'STRESS'];
+const SHARES = ['discount_rate', 'escalation_rate', 'res_value_share', 'exempt_share', 'child_share_4p', 'public_share',
+  'charter_share', 'net_new_share', 'res_assess_ratio', 'comm_assess_ratio'];
 export const MAX_TERM = 50;
 
 /** Share of full value reached in each year 1..MAX_TERM: straight-line ramp, zero after the term. */
@@ -36,27 +36,37 @@ export function compute(i) {
   r.increase_R3 = i.program_cost * (i.res_value_share * i.res_assess_ratio
     + (1 - i.res_value_share - i.exempt_share) * i.comm_assess_ratio);
   const w = yearWeights(i.ramp_years, i.deal_term_years);
+  // Amounts are in today's dollars, so discount at the real rate implied by the plan's 7.5% and 3% escalation.
+  r.real_discount_rate = (1 + i.discount_rate) / (1 + i.escalation_rate) - 1;
   r.life_factor = w.reduce((a, b) => a + b, 0);
-  r.npv_factor = w.reduce((a, x, k) => a + x / (1 + i.discount_rate) ** (k + 1), 0);
+  r.npv_factor = w.reduce((a, x, k) => a + x / (1 + r.real_discount_rate) ** (k + 1), 0);
   for (const R of REVENUE) {
     r[`lensA_${R}_annual`] = r[`increase_${R}`] * i.kcps_levy / 100;
     r[`alltax_${R}_annual`] = r[`increase_${R}`] * i.capturable_levy / 100;
     r[`lensA_${R}_life`] = r[`lensA_${R}_annual`] * r.life_factor;
     r[`lensA_${R}_npv`] = r[`lensA_${R}_annual`] * r.npv_factor;
   }
-  r.students_S1 = i.dev_households * i.dev_household_size * i.child_share_4p * i.public_share;
-  r.students_S2a = i.plan_units * i.sgr_published;
-  r.students_S2b = i.dev_households * i.sgr_published;
-  r.students_S3 = i.plan_units * i.sgr_low;
+  r.res_kcps_tax = i.program_cost * i.res_value_share * i.res_assess_ratio * i.kcps_levy / 100;
+  r.units_total = i.committed_units + i.future_units;
+  r.students_LO = r.units_total * i.sgr_low;
+  r.students_MID = r.units_total * i.sgr_local;
+  r.students_HI = r.units_total * i.sgr_published;
+  r.students_STRESS = i.dev_households * i.dev_household_size * i.child_share_4p * i.public_share;
   const net = i.cost_per_student - i.state_aid_per_student - i.other_rev_per_student;
   r.net_cost_per_kcps_student = net;
+  const per = i.net_new_share * ((1 - i.charter_share) * net + i.charter_share * i.charter_passthrough_per_student);
   for (const S of STUDENT) {
-    r[`kcps_students_${S}`] = r[`students_${S}`] * (1 - i.charter_share);
-    r[`charter_students_${S}`] = r[`students_${S}`] * i.charter_share;
+    r[`kcps_students_${S}`] = r[`students_${S}`] * i.net_new_share * (1 - i.charter_share);
+    r[`charter_students_${S}`] = r[`students_${S}`] * i.net_new_share * i.charter_share;
     r[`lensB_${S}_annual`] = r[`kcps_students_${S}`] * net
       + r[`charter_students_${S}`] * i.charter_passthrough_per_student;
     r[`lensB_${S}_life`] = r[`lensB_${S}_annual`] * r.life_factor;
+    r[`housing_share_${S}`] = r.res_kcps_tax ? r[`lensB_${S}_annual`] / r.res_kcps_tax : 0;
   }
+  r.students_MID_committed = i.committed_units * i.sgr_local;
+  r.students_MID_future = i.future_units * i.sgr_local;
+  r.lensB_MID_committed_annual = r.students_MID_committed * per;
+  r.lensB_MID_future_annual = r.students_MID_future * per;
   return r;
 }
 
@@ -69,7 +79,7 @@ export function waterfalls(i, abated = 0) {
     { label: 'Lost to exempt or abated property', value: -inc * abated * lev },
     { label: 'KCPS keeps', value: i.plan_base_av * lev, total: true },
   ];
-  const all = i.plan_units * i.sgr_published, kc = all * (1 - i.charter_share);
+  const all = (i.committed_units + i.future_units) * i.sgr_local * i.net_new_share, kc = all * (1 - i.charter_share);
   const gross = kc * i.cost_per_student, aid = kc * i.state_aid_per_student, other = kc * i.other_rev_per_student;
   const pass = all * i.charter_share * i.charter_passthrough_per_student;
   const students = [
